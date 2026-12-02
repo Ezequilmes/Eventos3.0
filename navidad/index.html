@@ -256,6 +256,23 @@
                         </select>
                     </div>
 
+                    <!-- OPCIONAL: SUMALE UN PERNIL HORNEADO -->
+                    <div class="bg-amber-500/10 p-5 rounded-3xl border border-amber-300/40 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🍖</span>
+                            <div>
+                                <h4 class="font-black text-xs uppercase text-slate-900 italic">¿Querés sumar un Pernil Horneado? (Opcional)</h4>
+                                <p class="text-[11px] text-slate-600 font-medium">Incluye pan figaza fresco y 3 salsas artesanales.</p>
+                            </div>
+                        </div>
+                        <select id="nav_pernil" onchange="actualizarPrecioTotal()" class="w-full p-4 bg-white border-2 border-amber-200 rounded-2xl font-bold text-xs focus:border-red-600 outline-none cursor-pointer">
+                            <option value="0">No agregar pernil</option>
+                            <option value="85000" data-nombre="Pernil CHICO (10-15 pers / 50 figazas)">Pernil CHICO - $85.000 (Rinde ~10-15 pers. / 50 figazas)</option>
+                            <option value="105000" data-nombre="Pernil MEDIANO (20-25 pers / 100 figazas)">Pernil MEDIANO - $105.000 (Rinde ~20-25 pers. / 100 figazas)</option>
+                            <option value="145000" data-nombre="Pernil GRANDE (30-35 pers / 150 figazas)">Pernil GRANDE - $145.000 (Rinde ~30-35 pers. / 150 figazas)</option>
+                        </select>
+                    </div>
+
                     <!-- RESUMEN Y MEDIOS DE PAGO -->
                     <div class="bg-slate-900 p-6 md:p-8 rounded-3xl text-white space-y-4">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/10 pb-4 gap-2">
@@ -360,7 +377,7 @@
     </main>
 
     <script>
-        let comboSeleccionadoData = { tipo: 0, nombre: '', precio: 0 };
+        let comboSeleccionadoData = { tipo: 0, nombre: '', precioBase: 0 };
         let tabActualNav = 'transf';
 
         function cambiarTabNavPago(tab) {
@@ -385,28 +402,47 @@
             setTimeout(() => btn.innerText = orig, 2000);
         }
 
-        function seleccionarCombo(tipo) {
-            comboSeleccionadoData.tipo = tipo;
-            if (tipo === 10) {
-                comboSeleccionadoData.nombre = "Combo Navideño 10 Personas";
-                comboSeleccionadoData.precio = 200000;
-            } else {
-                comboSeleccionadoData.nombre = "Combo Navideño 20 Personas";
-                comboSeleccionadoData.precio = 405000;
+        function actualizarPrecioTotal() {
+            if (comboSeleccionadoData.tipo === 0) return;
+
+            const comboPrecio = comboSeleccionadoData.precioBase || 0;
+            const pernilSelect = document.getElementById('nav_pernil');
+            const pernilPrecio = pernilSelect ? parseInt(pernilSelect.value) || 0 : 0;
+            const total = comboPrecio + pernilPrecio;
+
+            const sena = Math.round(total / 2);
+            const saldo = total - sena;
+            const senaMP = Math.round(sena * 1.08);
+            const totalMP = Math.round(total * 1.08);
+
+            let pernilNombreTxt = "";
+            if (pernilSelect && pernilSelect.value > 0) {
+                const opt = pernilSelect.options[pernilSelect.selectedIndex];
+                pernilNombreTxt = ` + ${opt.dataset.nombre}`;
             }
 
-            const base = comboSeleccionadoData.precio;
-            const sena = Math.round(base / 2);
-            const saldo = base - sena;
-            const senaMP = Math.round(sena * 1.08);
-            const totalMP = Math.round(base * 1.08);
-
-            document.getElementById('txt-combo-elegido').innerText = comboSeleccionadoData.nombre;
-            document.getElementById('txt-precio-elegido').innerText = "$" + base.toLocaleString('es-AR');
+            document.getElementById('txt-combo-elegido').innerText = comboSeleccionadoData.nombre + pernilNombreTxt;
+            document.getElementById('txt-precio-elegido').innerText = "$" + total.toLocaleString('es-AR');
             document.getElementById('txt-sena-transf').innerText = "Seña 50%: $" + sena.toLocaleString('es-AR');
             document.getElementById('txt-saldo-transf').innerText = "Saldo: $" + saldo.toLocaleString('es-AR');
             document.getElementById('txt-sena-mp').innerText = "$" + senaMP.toLocaleString('es-AR') + " (Seña 50% + 8% costo de servicio)";
             document.getElementById('txt-total-mp').innerText = "$" + totalMP.toLocaleString('es-AR') + " (Total 100% + 8% costo de servicio)";
+        }
+
+        function seleccionarCombo(tipo) {
+            comboSeleccionadoData.tipo = tipo;
+            if (tipo === 10) {
+                comboSeleccionadoData.nombre = "Combo Navideño 10 Personas";
+                comboSeleccionadoData.precioBase = 200000;
+            } else {
+                comboSeleccionadoData.nombre = "Combo Navideño 20 Personas";
+                comboSeleccionadoData.precioBase = 405000;
+            }
+
+            const pernilSelect = document.getElementById('nav_pernil');
+            if (pernilSelect) pernilSelect.value = "0";
+
+            actualizarPrecioTotal();
 
             const seccion = document.getElementById('seccion-reserva');
             seccion.classList.remove('hidden');
@@ -444,8 +480,19 @@
             const fecha = document.getElementById('nav_fecha').value;
             const localidad = document.getElementById('nav_localidad').value;
             const entrega = document.getElementById('nav_entrega').value === 'retiro' ? 'Retiro por local (Bernal Oeste)' : 'Envío a domicilio';
-            const sena = Math.round(comboSeleccionadoData.precio / 2);
-            const saldo = comboSeleccionadoData.precio - sena;
+
+            const pernilSelect = document.getElementById('nav_pernil');
+            let pernilTextoMsg = "";
+            let pernilPrecioVal = 0;
+            if (pernilSelect && pernilSelect.value > 0) {
+                pernilPrecioVal = parseInt(pernilSelect.value) || 0;
+                const opt = pernilSelect.options[pernilSelect.selectedIndex];
+                pernilTextoMsg = "\n🍖 *Adicional:* " + opt.dataset.nombre + " ($" + pernilPrecioVal.toLocaleString('es-AR') + ")";
+            }
+
+            const totalFinal = comboSeleccionadoData.precioBase + pernilPrecioVal;
+            const sena = Math.round(totalFinal / 2);
+            const saldo = totalFinal - sena;
 
             let detalle = "";
             if (comboSeleccionadoData.tipo === 10) {
@@ -454,12 +501,13 @@
                 detalle = "- 1 y 1⁄2 kg Vitel Toné\n- 1 y 1⁄2 kg Pollo al escabeche\n- 1 y 1⁄2 kg Lengua a la vinagreta\n- 1 kg Matambre de ternera\n- 1 kg Peceto a la provenzal\n- 4 kg Ensalada rusa";
             }
 
-            const msg = "¡Hola *Eventos Tres.Cero*! 👋 ¡Quiero reservar el *" + comboSeleccionadoData.nombre + "* ($" + comboSeleccionadoData.precio.toLocaleString('es-AR') + ") para las Fiestas!\n\n" +
+            const msg = "¡Hola *Eventos Tres.Cero*! 👋 ¡Quiero reservar el *" + comboSeleccionadoData.nombre + "*" + (pernilPrecioVal > 0 ? " con Pernil Adicional" : "") + " para las Fiestas!\n\n" +
                       "📅 *Fecha:* " + fecha + "\n" +
                       "📍 *Localidad:* " + localidad + "\n" +
                       "🚚 *Entrega:* " + entrega + "\n\n" +
-                      "📦 *Incluye:*\n" + detalle + "\n\n" +
-                      "💰 *Total Base:* $" + comboSeleccionadoData.precio.toLocaleString('es-AR') + "\n" +
+                      "📦 *Incluye Combo:*\n" + detalle + "\n" +
+                      pernilTextoMsg + "\n\n" +
+                      "💰 *Total Final:* $" + totalFinal.toLocaleString('es-AR') + "\n" +
                       "📌 *Seña 50% (Transferencia sin recargo):* $" + sena.toLocaleString('es-AR') + "\n" +
                       "💵 *Saldo contra entrega:* $" + saldo.toLocaleString('es-AR') + "\n\n" +
                       "Quedo a la espera de los datos para abonar la seña. ¡Gracias!";
@@ -470,11 +518,15 @@
         async function pagarMercadoPagoNavidad(tipoPago = 'sena_50') {
             if (!validarFormulario()) return;
 
-            const baseMonto = (tipoPago === 'pago_total') ? comboSeleccionadoData.precio : Math.round(comboSeleccionadoData.precio / 2);
+            const pernilSelect = document.getElementById('nav_pernil');
+            const pernilPrecioVal = pernilSelect ? parseInt(pernilSelect.value) || 0 : 0;
+            const totalFinal = comboSeleccionadoData.precioBase + pernilPrecioVal;
+
+            const baseMonto = (tipoPago === 'pago_total') ? totalFinal : Math.round(totalFinal / 2);
             const montoMP = Math.round(baseMonto * 1.08); // 8% costo de servicio / financiación
             const conceptoTexto = (tipoPago === 'pago_total')
-                ? `${comboSeleccionadoData.nombre} (Pago Total 100%)`
-                : `${comboSeleccionadoData.nombre} (Seña 50%)`;
+                ? `${comboSeleccionadoData.nombre}${pernilPrecioVal > 0 ? ' + Pernil' : ''} (Pago Total 100%)`
+                : `${comboSeleccionadoData.nombre}${pernilPrecioVal > 0 ? ' + Pernil' : ''} (Seña 50%)`;
 
             try {
                 const res = await fetch('https://huhigdlbztpqwtfyznya.supabase.co/functions/v1/crear-preferencia-mp', {
