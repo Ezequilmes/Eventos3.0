@@ -110,7 +110,7 @@
             <span class="text-amber-400">⭐⭐⭐⭐⭐</span>
             <span class="font-bold text-white">100% Calificaciones Positivas</span>
             <span>en Mercado Libre.</span>
-            <a href="https://listado.mercadolibre.com.ar/_CustId_93900446" target="_blank" rel="noopener" class="text-yellow-400 font-black underline hover:text-yellow-300 transition ml-0.5">
+            <a href="#" onclick="abrirModalTrayectoria(event)" class="text-yellow-400 font-black underline hover:text-yellow-300 transition ml-0.5 cursor-pointer">
                 [Ver nuestra trayectoria]
             </a>
         </div>
@@ -521,5 +521,143 @@
             <span>Combos Navidad & Año Nuevo</span>
         </div>
     </div>
+    <!-- WIDGET FLOTANTE PAPÁ NOEL (NAVIDAD) -->
+    <div class="fixed bottom-24 md:bottom-6 left-4 md:left-6 z-50 flex items-center gap-2 group animate-bounce duration-1000">
+        <a href="../navidad/" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white p-3.5 md:p-4 rounded-full shadow-2xl border-2 border-amber-400 flex items-center justify-center text-2xl md:text-3xl transition transform hover:scale-110 cursor-pointer relative" title="Combos Navidad & Año Nuevo">
+            🎅
+        </a>
+        <div class="hidden sm:flex flex-col bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-xl border border-amber-400/40 text-xs font-black uppercase tracking-wider relative group-hover:scale-105 transition">
+            <span class="text-amber-400 text-[9px]">🎄 Fiestas 2026</span>
+            <span>Combos Navidad & Año Nuevo</span>
+        </div>
+    </div>
+
+    <!-- MODAL DE TRAYECTORIA Y REPUTACIÓN MERCADO LIBRE -->
+    <div id="modal-trayectoria" class="fixed inset-0 z-[99999] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 transition-all opacity-0 scale-95 duration-300">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl border border-slate-100 max-w-xl w-full p-6 md:p-8 relative overflow-hidden transform transition-all">
+            <!-- Botón Cerrar (X) -->
+            <button type="button" onclick="cerrarModalTrayectoria()" class="absolute top-6 right-6 bg-slate-100 hover:bg-slate-200 text-slate-700 w-10 h-10 rounded-full flex items-center justify-center font-black transition cursor-pointer text-lg">
+                ✕
+            </button>
+
+            <!-- Encabezado -->
+            <div class="text-center mb-6">
+                <span class="bg-emerald-500/10 text-emerald-600 font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-2">⭐ Reputación Verificada • Mercado Libre</span>
+                <h3 class="text-2xl md:text-3xl font-black italic tracking-tight uppercase text-slate-900">Nuestra Trayectoria en Mercado Libre</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">Transparencia, cumplimiento y respaldo real para tu tranquilidad.</p>
+            </div>
+
+            <!-- Tarjeta Guía Estilo Mercado Libre -->
+            <div class="bg-slate-50 rounded-3xl p-5 md:p-6 border border-slate-200 mb-6 space-y-4 shadow-sm">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <div>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase">Vendido por</span>
+                        <h4 class="font-black text-sm md:text-base text-slate-900 tracking-wide">EVENTOSTRESPUNTOCERO</h4>
+                    </div>
+                    <span class="bg-[#00a650] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm">MercadoLíder Platinum</span>
+                </div>
+
+                <!-- Barra de Reputación Verde -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-[10px] font-black uppercase text-slate-600">
+                        <span>Reputación del vendedor</span>
+                        <span class="text-emerald-600">100% Calificaciones Positivas</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden p-0.5">
+                        <div class="bg-[#00a650] h-full rounded-full w-full"></div>
+                    </div>
+                </div>
+
+                <!-- Métricas Clave -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center">
+                        <span class="text-lg font-black text-slate-900 block">+50</span>
+                        <span class="text-[9px] font-bold text-slate-500 uppercase">Ventas Concretadas</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-1 text-[#00a650] font-black text-xs">
+                            <span>✓</span> <span>Excelente</span>
+                        </div>
+                        <span class="text-[9px] font-bold text-slate-500 uppercase mt-0.5">Buena atención</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-1 text-[#00a650] font-black text-xs">
+                            <span>✓</span> <span>A tiempo</span>
+                        </div>
+                        <span class="text-[9px] font-bold text-slate-500 uppercase mt-0.5">Entrega a tiempo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guía Paso a Paso (3 Pasos) -->
+            <div class="mb-6 space-y-3">
+                <p class="text-[10px] font-black uppercase text-slate-400 tracking-wider">¿Cómo verificarlo por vos mismo en 3 pasos?</p>
+                <div class="space-y-2.5 text-xs text-slate-700">
+                    <div class="flex items-start gap-3 bg-slate-50/80 p-3 rounded-2xl border border-slate-100">
+                        <span class="bg-slate-900 text-white font-black w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">1</span>
+                        <p><strong>Entrá a Mercado Libre</strong> haciendo clic en el botón de abajo para visitar nuestro catálogo oficial.</p>
+                    </div>
+                    <div class="flex items-start gap-3 bg-slate-50/80 p-3 rounded-2xl border border-slate-100">
+                        <span class="bg-slate-900 text-white font-black w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">2</span>
+                        <p><strong>Buscá el perfil "EVENTOSTRESPUNTOCERO"</strong> en cualquiera de nuestras publicaciones y observá la barra 100% verde.</p>
+                    </div>
+                    <div class="flex items-start gap-3 bg-slate-50/80 p-3 rounded-2xl border border-slate-100">
+                        <span class="bg-slate-900 text-white font-black w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">3</span>
+                        <p><strong>Comprobá los tildes verdes</strong> de buena atención y entrega a tiempo, o explorá las opiniones reales de nuestros clientes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque Persuasivo de Cierre -->
+            <div class="bg-amber-500/10 border border-amber-300/60 p-4 rounded-2xl mb-6 text-center">
+                <p class="text-xs text-slate-800 font-bold italic">
+                    "Contratar un evento en Eventos Tres.Cero es sinónimo de tranquilidad: respaldamos cada festejo con puntualidad, alimentos frescos y compromiso real."
+                </p>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="https://listado.mercadolibre.com.ar/_CustId_93900446" target="_blank" rel="noopener" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-black py-3.5 px-4 rounded-2xl uppercase text-xs tracking-wider transition text-center flex items-center justify-center gap-1.5 cursor-pointer border border-slate-200">
+                    <span>🔗 Ver Perfil en Mercado Libre</span>
+                </a>
+                <button type="button" onclick="cerrarModalTrayectoria()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3.5 px-4 rounded-2xl uppercase text-xs tracking-wider transition text-center shadow-lg cursor-pointer">
+                    <span>✨ Volver y Contratar Tranquilo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalTrayectoria(e) {
+            if (e) e.preventDefault();
+            const modal = document.getElementById('modal-trayectoria');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.remove('opacity-0', 'scale-95');
+                modal.classList.add('flex', 'opacity-100', 'scale-100');
+            }
+        }
+
+        function cerrarModalTrayectoria() {
+            const modal = document.getElementById('modal-trayectoria');
+            if (modal) {
+                modal.classList.remove('flex', 'opacity-100', 'scale-100');
+                modal.classList.add('opacity-0', 'scale-95', 'hidden');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarModalTrayectoria();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal-trayectoria');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) cerrarModalTrayectoria();
+                });
+            }
+        });
+    </script>
 </body>
 </html>
