@@ -209,90 +209,6 @@
                         </div>
                     </div>
 
-                    <!-- BANNER Y BOTÓN DESPLEGABLE DE GUÍA DE CANTIDADES -->
-                    <div class="mb-10">
-                        <button type="button" onclick="toggleSimulador()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-4 sm:p-5 rounded-2xl shadow-lg border border-red-500/30 flex items-center justify-between transition group cursor-pointer">
-                            <div class="flex items-center gap-3.5 text-left">
-                                <span class="text-2xl sm:text-3xl bg-red-600/20 p-2.5 rounded-xl border border-red-500/30">🍕</span>
-                                <div>
-                                    <span class="text-[9px] font-black uppercase tracking-widest text-red-400 block leading-tight">Guía rápida • Sin compromiso</span>
-                                    <h4 class="text-sm sm:text-base font-black italic tracking-tight uppercase group-hover:text-red-400 transition">¿Dudás con las cantidades? Calculá la medida justa</h4>
-                                    <p class="text-[11px] text-slate-300 font-medium mt-0.5">Decinos cuántos invitados son y te sugerimos qué pedir para que nadie se quede con hambre.</p>
-                                </div>
-                            </div>
-                            <span id="sim_arrow_icon" class="text-xs font-black bg-white/10 px-3.5 py-2 rounded-xl text-slate-200 ml-2 group-hover:bg-red-600 group-hover:text-white transition whitespace-nowrap">
-                                Calcular ▼
-                            </span>
-                        </button>
-
-                        <!-- PANEL DESPLEGABLE -->
-                        <div id="simulador_panel" class="hidden mt-4 bg-slate-900 text-white p-6 md:p-8 rounded-[2rem] shadow-xl border border-red-600/30 relative overflow-hidden transition-all duration-300">
-                            <div class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-2xl"></div>
-
-                            <div class="relative z-10 space-y-6">
-                                <div class="text-center sm:text-left border-b border-white/10 pb-4">
-                                    <span class="text-[9px] font-black uppercase text-red-500 tracking-[0.25em] block mb-1">Guía de Cantidades Eventos Tres.Cero</span>
-                                    <h3 class="text-2xl md:text-3xl font-black italic tracking-tight uppercase">¿Cuánta comida necesito para mi fiesta?</h3>
-                                    <p class="text-xs text-slate-300 font-medium mt-1">Completá estos 4 datos y te armamos una sugerencia equilibrada según el ritmo de tu evento (sin mostrar precios todavía).</p>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                                    <div>
-                                        <label class="text-[10px] font-black uppercase text-slate-300 block mb-1.5">Adultos</label>
-                                        <input type="number" id="sim_adultos" value="20" min="1" max="300" oninput="simularCantidades()" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-black text-center text-white outline-none focus:border-red-500">
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] font-black uppercase text-slate-300 block mb-1.5">Chicos</label>
-                                        <input type="number" id="sim_ninos" value="5" min="0" max="100" oninput="simularCantidades()" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-black text-center text-white outline-none focus:border-red-500">
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] font-black uppercase text-slate-300 block mb-1.5">Duración aprox.</label>
-                                        <select id="sim_duracion" onchange="simularCantidades()" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-bold text-xs text-white outline-none focus:border-red-500 cursor-pointer text-center">
-                                            <option value="2">2 hs (Reunión corta / Brindis)</option>
-                                            <option value="4" selected>4 hs (Cumpleaños / Fiesta típica)</option>
-                                            <option value="6">6+ hs (Evento largo / Toda la noche)</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] font-black uppercase text-slate-300 block mb-1.5">Onda del evento</label>
-                                        <select id="sim_estilo" onchange="simularCantidades()" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-bold text-xs text-white outline-none focus:border-red-500 cursor-pointer text-center">
-                                            <option value="informal">Picada / Previa relajada</option>
-                                            <option value="cumple" selected>Cumpleaños / Juntada completa</option>
-                                            <option value="formal">Gran Festejo / Bien abundante</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <!-- RESULTADO EXPLICATIVO -->
-                                <div class="bg-white/5 border border-white/10 p-5 rounded-2xl space-y-4">
-                                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-b border-white/10 pb-3">
-                                        <span class="text-xs font-black uppercase italic text-red-400">💡 Nuestra sugerencia para tus invitados:</span>
-                                        <span id="sim_pax_total_txt" class="text-[11px] font-bold text-slate-300">Calculado para ~23 invitados</span>
-                                    </div>
-
-                                    <!-- Explicación dinámica del criterio -->
-                                    <p id="sim_explicacion_txt" class="text-xs text-slate-300 leading-relaxed bg-slate-800/70 p-3.5 rounded-xl border border-white/5">
-                                        <!-- Se completa dinámicamente -->
-                                    </p>
-
-                                    <div id="sim_lista_recomendada" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
-                                        <!-- Se completa dinámicamente -->
-                                    </div>
-                                </div>
-
-                                <!-- BOTONES DE ACCIÓN -->
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                                    <button type="button" onclick="aplicarSimulacionAlCombo()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3.5 px-4 rounded-xl uppercase text-xs shadow-lg transition flex items-center justify-center gap-2 text-center cursor-pointer">
-                                        <span>👇 Pasar estas cantidades a mi combo</span>
-                                    </button>
-                                    <button type="button" onclick="enviarSimulacionWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-3.5 px-4 rounded-xl uppercase text-xs shadow-lg transition flex items-center justify-center gap-2 text-center cursor-pointer">
-                                        <span>💬 Consultar disponibilidad por WhatsApp</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- 2. SECCIÓN 1: TABLAS GOURMET Y SÁNDWICHES DE MIGA -->
                     <h3 class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">1. Tablas Gourmet y Sándwiches de Miga</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -646,6 +562,63 @@
                     </div>
 
                 </div>
+            </div>
+
+            <!-- SECCIÓN PREGUNTAS FRECUENTES (FAQ) -->
+            <div class="mt-12 space-y-4">
+                <div class="text-center mb-8">
+                    <span class="text-[10px] font-black uppercase text-red-600 tracking-[0.3em] block mb-1">Dudas Frecuentes</span>
+                    <h3 class="text-2xl md:text-3xl font-black italic tracking-tight uppercase text-slate-900">Preguntas Frecuentes sobre el Servicio</h3>
+                </div>
+
+                <!-- FAQ Item 1: Guía de Cantidades -->
+                <details class="group bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer" open>
+                    <summary class="flex justify-between items-center font-black text-slate-900 text-sm md:text-base uppercase italic">
+                        <span>🍕 ¿Cuánta comida necesito para mi fiesta? (Guía de Cantidades)</span>
+                        <span class="ml-2 text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 border-t border-slate-100 pt-4 space-y-4">
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            Nuestra sugerencia equilibrada según la duración y onda de tu fiesta para que nadie se quede con hambre:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1">
+                                <strong class="text-slate-900 uppercase font-black block">🍿 Picada / Previa (2 hs)</strong>
+                                <p class="text-slate-600">6 a 8 bocados salados por persona. Ideal para eventos cortos o brindar de parado.</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1">
+                                <strong class="text-red-600 uppercase font-black block">🎉 Cumpleaños / Fiesta (4 hs)</strong>
+                                <p class="text-slate-600">3 triples de miga + 3.5 bocados calientes (pizzetas/empanadas) + Pernil o plato fuerte.</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1">
+                                <strong class="text-slate-900 uppercase font-black block">👑 Gran Festejo (6+ hs)</strong>
+                                <p class="text-slate-600">Tabla de fiambres inicial + bocados fríos/calientes + Pernil horneado + plato principal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2: Conservación y Calentado -->
+                <details class="group bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                    <summary class="flex justify-between items-center font-black text-slate-900 text-sm md:text-base uppercase italic">
+                        <span>📦 ¿Cómo se entrega la comida y cómo se calienta?</span>
+                        <span class="ml-2 text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-600 leading-relaxed font-medium">
+                        Todo se entrega listo para servir o calentar. Los perniles van recién horneados y envueltos en papel térmico para conservar el calor por horas. Los bocados calientes (pizzetas, empanadas, chips) requieren solo 5 minutos de horno fuerte antes de servir.
+                    </p>
+                </details>
+
+                <!-- FAQ Item 3: Pagos y Señas -->
+                <details class="group bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                    <summary class="flex justify-between items-center font-black text-slate-900 text-sm md:text-base uppercase italic">
+                        <span>💳 ¿Cómo se congela el precio de mi pedido?</span>
+                        <span class="ml-2 text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-600 leading-relaxed font-medium">
+                        Abonando el 50% de seña congelás automáticamente la fecha y el precio congelado de tus productos. Aceptamos transferencia bancaria (sin recargo) o tarjeta de crédito/débito por Mercado Pago (+8%).
+                    </p>
+                </details>
             </div>
 
         </div>
