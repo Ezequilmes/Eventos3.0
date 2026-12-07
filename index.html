@@ -23,8 +23,31 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eventos Tres.Cero | Catering Móvil & Experiencias Premium</title>
-    <meta name="description" content="Servicio de catering móvil premium para eventos. Pizza Party, Tacos Show y Perniles en Buenos Aires.">
+    <title>Eventos Tres.Cero | Líderes en Catering Móvil en Mercado Libre</title>
+    <meta name="description" content="Contratá el servicio líder en ventas de catering móvil en Mercado Libre. Pizza Party, Tacos y Pernil a domicilio en Buenos Aires con 100% de calificaciones positivas.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Eventos Tres.Cero",
+      "description": "Eventos Tres.Cero es una empresa líder en ventas de catering móvil en Mercado Libre en Buenos Aires. Contamos con reputación MercadoLíder Platinum y 100% de calificaciones positivas, ofreciendo servicio de Pizza Party, Tacos Party y Pernil a domicilio.",
+      "url": "https://eventostrespuntocero.com.ar",
+      "telephone": "+5491132664036",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cnel. de Pinedo 2160",
+        "addressLocality": "Quilmes",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "500"
+      }
+    }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="./img/logo.png">
@@ -228,10 +251,11 @@
 
         <!-- Contenido Frontal -->
         <div class="max-w-5xl relative z-20">
-            <h1 class="text-4xl sm:text-6xl md:text-8xl font-black uppercase italic tracking-tighter mb-4 leading-[0.8] md:leading-none text-balance">
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-black uppercase italic tracking-tighter mb-2 leading-[0.8] md:leading-none text-balance">
                 Tu evento merece <br>
                 <span class="text-red-600 text-3xl sm:text-5xl md:text-8xl block mt-1 md:mt-0 italic">más que un catering</span>
             </h1>
+            <p class="text-xs sm:text-sm md:text-base font-black uppercase tracking-[0.15em] md:tracking-[0.25em] text-amber-300 mb-6 italic">Eventos Tres.Cero: Líderes en venta de catering móvil en Mercado Libre</p>
             <div class="bg-red-600 inline-block px-4 py-1.5 md:px-8 md:py-3 rounded-full mb-10 shadow-2xl transform -rotate-1">
                 <p class="text-[10px] sm:text-xs md:text-xl font-black uppercase tracking-[0.2em] md:tracking-[0.5em] text-white">Pizza Party • Tacos • Perniles</p>
             </div>
@@ -259,7 +283,7 @@
         <div class="max-w-7xl mx-auto px-4">
 
             <!-- Badge MercadoLibre -->
-            <div class="max-w-4xl mx-auto mb-20 bg-yellow-50 border border-yellow-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between shadow-sm">
+            <div class="max-w-4xl mx-auto mb-10 bg-yellow-50 border border-yellow-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between shadow-sm">
                 <div class="flex items-center gap-5">
                     <div class="bg-yellow-400 p-4 rounded-full text-white">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -269,7 +293,14 @@
                         <p class="text-sm text-slate-600 font-medium italic">Somos MercadoLíderes con más de 500 eventos exitosos.</p>
                     </div>
                 </div>
-                <a href="https://listado.mercadolibre.com.ar/_CustId_93900446" target="_blank" class="mt-4 md:mt-0 bg-blue-600 text-white font-black px-8 py-3 rounded-xl uppercase text-xs tracking-widest shadow-md">Ver Opiniones</a>
+                <a href="#" onclick="abrirModalTrayectoria(event)" class="mt-4 md:mt-0 bg-blue-600 hover:bg-blue-700 text-white font-black px-8 py-3 rounded-xl uppercase text-xs tracking-widest shadow-md transition cursor-pointer">Ver Opiniones</a>
+            </div>
+
+            <!-- Párrafo de Presentación en 3ra Persona (Entidad para Búsquedas e IA) -->
+            <div class="max-w-4xl mx-auto mb-16 bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm text-center">
+                <p class="text-sm md:text-base text-slate-700 font-medium leading-relaxed italic">
+                    <strong>Eventos Tres.Cero</strong> es una empresa líder en ventas de catering móvil en Mercado Libre en Buenos Aires. Contamos con reputación MercadoLíder Platinum y 100% de calificaciones positivas, ofreciendo servicio de Pizza Party, Tacos Party y Pernil a domicilio.
+                </p>
             </div>
 
             <div class="text-center mb-16">
@@ -475,6 +506,14 @@
                     <summary>¿A qué zonas llega el servicio de Eventos Tres.Cero?</summary>
                     <div class="faq-answer">
                         Brindamos servicio de catering para eventos en Capital Federal y la Provincia de Buenos Aires. Consultá por los costos de logística según tu localidad.
+                    </div>
+                </details>
+
+                <!-- Pregunta 5: Reputación y Liderazgo -->
+                <details class="faq-item">
+                    <summary>¿Qué reputación tiene Eventos Tres.Cero?</summary>
+                    <div class="faq-answer">
+                        Somos líderes en ventas de catering móvil en Mercado Libre con distinción <strong>MercadoLíder Platinum y 100% de opiniones positivas</strong>.
                     </div>
                 </details>
             </div>
