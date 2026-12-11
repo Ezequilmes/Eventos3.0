@@ -638,23 +638,6 @@
             setTimeout(() => btn.innerText = orig, 2000);
         }
 
-        async function pagarMercadoPagoPresupuesto(tipoPago = 'sena_50') {
-            const precioTexto = document.getElementById("precio-estimado").innerText;
-            const totalNum = parseInt(precioTexto.replace(/[^0-9.-]+/g,"")) || 0;
-            if (totalNum <= 0) {
-                alert("Por favor seleccioná los datos del evento para continuar.");
-                return;
-            }
-            const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
-            const factorMP = 1 + (cfg.recargoMP / 100);
-
-            const baseMonto = (tipoPago === 'pago_total') ? totalNum : Math.round(totalNum / 2);
-            const montoMP = Math.round(baseMonto * factorMP);
-
-            const conceptoTexto = (tipoPago === 'pago_total')
-                ? "Presupuesto Online (Pago Total 100%) - " + servicioActivo.name
-                : "Presupuesto Online (Seña 50%) - " + servicioActivo.name;
-
         async function generarLinkMercadoPago({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl }) {
             const APP_ID = "522631191598426";
             const CLIENT_SECRET = "TpjvEkyKd5otcRfeaVH2DOk2GONonbxq";
@@ -759,15 +742,70 @@
             return prefData.init_point;
         }
 
-        async function solicitarMercadoPago(tipoPago = 'sena_50') {
-            const personas = parseInt(document.getElementById("personas").value) || 0;
+        async function pagarMercadoPagoPresupuesto(tipoPago = 'sena_50', evt = null) {
+            const personasInput = document.getElementById("cantidad-personas");
+            const personas = personasInput ? (parseInt(personasInput.value) || 0) : 0;
             if (personas <= 0) {
-                alert("Por favor seleccioná la cantidad de personas.");
+                alert("Por favor elegí la cantidad de personas para calcular tu presupuesto.");
+                if (personasInput) {
+                    personasInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    personasInput.focus();
+                }
                 return;
             }
 
-            const totalNum = parseInt(document.getElementById("res-total").innerText.replace(/[^0-9]/g, '')) || 0;
-            if (totalNum <= 0) return;
+            const precioTexto = document.getElementById("precio-estimado") ? document.getElementById("precio-estimado").innerText : "$0";
+            const totalNum = parseInt(precioTexto.replace(/[^0-9]/g, '')) || 0;
+            if (totalNum <= 0) {
+                alert("Por favor seleccioná las opciones de tu evento antes de pagar.");
+                return;
+            }
+
+            const btnTarget = (evt && evt.target) ? evt.target.closest('button') : null;
+            const originalText = btnTarget ? btnTarget.innerHTML : '';
+            if (btnTarget) {
+                btnTarget.disabled = true;
+                btnTarget.innerHTML = `<span>⏳ Generando preferencia de Mercado Pago...</span>`;
+            }
+
+            const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
+            const factorMP = 1 + (cfg.recargoMP / 100);
+
+            const baseMonto = (tipoPago === 'pago_total') ? totalNum : Math.round(totalNum / 2);
+            const montoMP = Math.round(baseMonto * factorMP);
+
+            const conceptoTexto = (tipoPago === 'pago_total')
+                ? "Presupuesto Online (Pago Total 100%) - " + (servicioActivo ? servicioActivo.name : 'Catering')
+                : "Presupuesto Online (Seña 50%) - " + (servicioActivo ? servicioActivo.name : 'Catering');
+
+            try {
+                const initPoint = await generarLinkMercadoPago({
+                    monto: montoMP,
+                    concepto: conceptoTexto,
+                    tipoPago: tipoPago,
+                    clienteNombre: "Cliente Presupuesto",
+                    successUrl: "https://eventostrespuntocero.com.ar/gracias/"
+                });
+
+                if (initPoint) {
+                    window.location.href = initPoint;
+                } else {
+                    alert('No se pudo generar el link de pago.');
+                    if (btnTarget) {
+                        btnTarget.disabled = false;
+                        btnTarget.innerHTML = originalText;
+                    }
+                }
+            } catch (e) {
+                alert('No se pudo generar el link de pago: ' + (e.message || 'Error de conexión'));
+                if (btnTarget) {
+                    btnTarget.disabled = false;
+                    btnTarget.innerHTML = originalText;
+                }
+            }
+        }
+
+        const solicitarMercadoPago = pagarMercadoPagoPresupuesto;
 
             const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
             const factorMP = 1 + (cfg.recargoMP / 100);

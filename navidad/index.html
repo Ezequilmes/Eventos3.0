@@ -376,7 +376,7 @@
                                         <p class="text-[9px] text-slate-400">Incluye +8% de costo de servicio / financiación</p>
                                     </div>
                                 </div>
-                                <button type="button" onclick="pagarMercadoPagoNavidad('sena_50')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl uppercase text-xs transition shadow flex items-center justify-center gap-2 cursor-pointer">
+                                <button type="button" onclick="pagarMercadoPagoNavidad('sena_50', event)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl uppercase text-xs transition shadow flex items-center justify-center gap-2 cursor-pointer">
                                     <span>💳 Pagar Seña 50% con Mercado Pago</span>
                                 </button>
                             </div>
@@ -389,7 +389,7 @@
                                         <p class="text-[9px] text-slate-400">Incluye +8% de costo de servicio / financiación</p>
                                     </div>
                                 </div>
-                                <button type="button" onclick="pagarMercadoPagoNavidad('pago_total')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-3 rounded-xl uppercase text-xs transition shadow flex items-center justify-center gap-2 cursor-pointer">
+                                <button type="button" onclick="pagarMercadoPagoNavidad('pago_total', event)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-3 rounded-xl uppercase text-xs transition shadow flex items-center justify-center gap-2 cursor-pointer">
                                     <span>💳 Pagar Total 100% en Cuotas (Mercado Pago)</span>
                                 </button>
                             </div>
@@ -1048,8 +1048,27 @@
             return prefData.init_point;
         }
 
-        async function pagarMercadoPagoNavidad(tipoPago = 'sena_50') {
-            if (!validarFormulario()) return;
+        async function pagarMercadoPagoNavidad(tipoPago = 'sena_50', evt = null) {
+            const fechaEl = document.getElementById('nav_fecha');
+            const locEl = document.getElementById('nav_localidad');
+
+            if (!fechaEl || !fechaEl.value) {
+                alert('Por favor seleccioná la fecha de entrega / evento.');
+                if (fechaEl) {
+                    fechaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    fechaEl.focus();
+                }
+                return;
+            }
+
+            if (!locEl || !locEl.value.trim()) {
+                alert('Por favor ingresá la localidad o barrio del evento.');
+                if (locEl) {
+                    locEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    locEl.focus();
+                }
+                return;
+            }
 
             let subtotalPlatos = 0;
             Object.keys(PLATOS_NAVIDAD).forEach(k => {
@@ -1071,6 +1090,18 @@
             if (esExactoMenu1()) descuentoCombo = 5900;
 
             const totalFinal = Math.max(0, (subtotalPlatos + subtotalExtras) - descuentoCombo);
+            if (totalFinal <= 0) {
+                alert('Por favor seleccioná al menos un plato o combo para proceder con el pago.');
+                return;
+            }
+
+            const btnTarget = (evt && evt.target) ? evt.target.closest('button') : null;
+            const originalText = btnTarget ? btnTarget.innerHTML : '';
+            if (btnTarget) {
+                btnTarget.disabled = true;
+                btnTarget.innerHTML = `<span>⏳ Generando preferencia de Mercado Pago...</span>`;
+            }
+
             const baseMonto = (tipoPago === 'pago_total') ? totalFinal : Math.round(totalFinal / 2);
             const montoMP = Math.round(baseMonto * 1.08);
 
@@ -1091,9 +1122,17 @@
                     window.location.href = initPoint;
                 } else {
                     alert('No se pudo generar el link de pago.');
+                    if (btnTarget) {
+                        btnTarget.disabled = false;
+                        btnTarget.innerHTML = originalText;
+                    }
                 }
             } catch (e) {
                 alert('No se pudo generar el link de pago: ' + (e.message || 'Error de conexión'));
+                if (btnTarget) {
+                    btnTarget.disabled = false;
+                    btnTarget.innerHTML = originalText;
+                }
             }
         }
 

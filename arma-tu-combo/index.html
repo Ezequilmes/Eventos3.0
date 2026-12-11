@@ -532,7 +532,7 @@
                                             <p id="txt-sena-mp" class="text-lg font-black text-white italic mt-1">Seña 50%: $0</p>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="pagarMercadoPagoCombo('sena_50')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-xl uppercase tracking-wider text-xs transition shadow-lg flex items-center justify-center gap-2">
+                                    <button type="button" onclick="pagarMercadoPagoCombo('sena_50', event)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-xl uppercase tracking-wider text-xs transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                                         <span>💳 Pagar Seña 50% con Mercado Pago</span>
                                     </button>
                                 </div>
@@ -545,7 +545,7 @@
                                             <p class="text-[9px] text-slate-400 font-medium">Aboná el 100% y financiá en cuotas con tu tarjeta.</p>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="pagarMercadoPagoCombo('pago_total')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-3.5 rounded-xl uppercase tracking-wider text-xs transition shadow-lg flex items-center justify-center gap-2">
+                                    <button type="button" onclick="pagarMercadoPagoCombo('pago_total', event)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-3.5 rounded-xl uppercase tracking-wider text-xs transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                                         <span>💳 Pagar Total 100% en Cuotas con Mercado Pago</span>
                                     </button>
                                 </div>
@@ -1279,19 +1279,44 @@
             return prefData.init_point;
         }
 
-        async function pagarMercadoPagoCombo(tipoPago = 'sena_50') {
-            if (!validarCampos()) {
-                return;
-            }
-
+        async function pagarMercadoPagoCombo(tipoPago = 'sena_50', evt = null) {
             let calc = calcular();
             if (calc.total <= 0) {
+                alert("Por favor seleccioná al menos un producto para armar tu combo antes de proceder al pago.");
                 const primerInput = document.getElementById("sp_miga_unid") || document.getElementById("sp_tabla_pax");
                 if (primerInput) {
                     primerInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     primerInput.focus();
                 }
                 return;
+            }
+
+            const fechaEl = document.getElementById("ev_fecha");
+            const locEl = document.getElementById("ev_localidad");
+
+            if (!fechaEl || !fechaEl.value) {
+                alert("Por favor elegí la fecha planeada para tu evento.");
+                if (fechaEl) {
+                    fechaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    fechaEl.focus();
+                }
+                return;
+            }
+
+            if (!locEl || !locEl.value.trim()) {
+                alert("Por favor ingresá la localidad o barrio del evento.");
+                if (locEl) {
+                    locEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    locEl.focus();
+                }
+                return;
+            }
+
+            const btnTarget = (evt && evt.target) ? evt.target.closest('button') : null;
+            const originalText = btnTarget ? btnTarget.innerHTML : '';
+            if (btnTarget) {
+                btnTarget.disabled = true;
+                btnTarget.innerHTML = `<span>⏳ Generando preferencia de Mercado Pago...</span>`;
             }
 
             const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
@@ -1317,9 +1342,17 @@
                     window.location.href = initPoint;
                 } else {
                     alert('No se pudo generar el link de pago.');
+                    if (btnTarget) {
+                        btnTarget.disabled = false;
+                        btnTarget.innerHTML = originalText;
+                    }
                 }
             } catch (e) {
-                alert('No se pudo generar el link de pago: ' + (e.message || 'Error de conexión'));
+                alert('Ocurrió un error al procesar el pago: ' + (e.message || 'Error de conexión.'));
+                if (btnTarget) {
+                    btnTarget.disabled = false;
+                    btnTarget.innerHTML = originalText;
+                }
             }
         }
     </script>

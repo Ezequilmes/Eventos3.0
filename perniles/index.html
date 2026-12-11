@@ -224,13 +224,13 @@
                         </div>
 
                         <div class="space-y-2">
-                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'mp')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'mp', event)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Seña 50% Mercado Pago
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'mp_total')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'mp_total', event)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Total 100% (Cuotas)
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'transf')" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1">
+                            <button onclick="seleccionarPernil('Pernil Chico (50 figazas)', 83700, 'transf', event)" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1 cursor-pointer">
                                 <span>💬 Reservar por Transferencia</span>
                             </button>
                         </div>
@@ -258,13 +258,13 @@
                         </div>
 
                         <div class="space-y-2">
-                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'mp')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'mp', event)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Seña 50% Mercado Pago
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'mp_total')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'mp_total', event)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Total 100% (Cuotas)
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'transf')" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1">
+                            <button onclick="seleccionarPernil('Pernil Mediano (100 figazas)', 93500, 'transf', event)" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1 cursor-pointer">
                                 <span>💬 Reservar por Transferencia</span>
                             </button>
                         </div>
@@ -291,13 +291,16 @@
                         </div>
 
                         <div class="space-y-2">
-                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'mp')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'mp', event)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Seña 50% Mercado Pago
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'mp_total')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow">
+                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'mp_total', event)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow cursor-pointer">
                                 💳 Pagar Total 100% (Cuotas)
                             </button>
-                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'transf')" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1">
+                            <button onclick="seleccionarPernil('Pernil Grande (150 figazas)', 145000, 'transf', event)" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl uppercase text-[11px] shadow flex items-center justify-center gap-1 cursor-pointer">
+                                <span>💬 Reservar por Transferencia</span>
+                            </button>
+                        </div>
                                 <span>💬 Reservar por Transferencia</span>
                             </button>
                         </div>
@@ -389,7 +392,7 @@
             window.scrollTo({ top: 300, behavior: 'smooth' });
         }
 
-        async function seleccionarPernil(nombre, precioTotal, modo) {
+        async function seleccionarPernil(nombre, precioTotal, modo, evt = null) {
             pernilSeleccionado = { nombre, precioTotal, modo };
 
             if (modo === 'transf') {
@@ -397,17 +400,9 @@
                 document.getElementById('monto-sena-modal-txt').innerText = `Monto Seña 50% (Sin Recargo): $${senaTransf.toLocaleString('es-AR')}`;
                 document.getElementById('panel-transf-pernil').classList.remove('hidden');
             } else {
-                const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
-                const factorMP = 1 + (cfg.recargoMP / 100);
-
-                const esTotal = (modo === 'mp_total');
-                const tipoPago = esTotal ? 'pago_total' : 'sena_50';
-                const baseMonto = esTotal ? precioTotal : Math.round(precioTotal / 2);
-                const montoMP = Math.round(baseMonto * factorMP);
-
-                const conceptoTexto = esTotal
-                    ? `Pernil de Cerdo (Pago Total 100%) - ${nombre}`
-                    : `Pernil de Cerdo (Seña 50%) - ${nombre}`;
+                await procesarPagoMPPernil(modo, evt);
+            }
+        }
 
         async function generarLinkMercadoPago({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl }) {
             const APP_ID = "522631191598426";
@@ -513,11 +508,57 @@
             return prefData.init_point;
         }
 
-        async function procesarPagoMPPernil(modo) {
-            if (pernilSeleccionado.precioTotal <= 0) return;
+        async function procesarPagoMPPernil(modo, evt = null) {
+            if (!pernilSeleccionado || pernilSeleccionado.precioTotal <= 0) {
+                alert("Por favor seleccioná un tamaño de pernil antes de abonar.");
+                return;
+            }
+
+            const btnTarget = (evt && evt.target) ? evt.target.closest('button') : null;
+            const originalText = btnTarget ? btnTarget.innerHTML : '';
+            if (btnTarget) {
+                btnTarget.disabled = true;
+                btnTarget.innerHTML = `<span>⏳ Generando preferencia de Mercado Pago...</span>`;
+            }
 
             const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
             const factorMP = 1 + (cfg.recargoMP / 100);
+
+            const esTotal = (modo === 'mp_total');
+            const tipoPago = esTotal ? 'pago_total' : 'sena_50';
+            const baseMonto = esTotal ? pernilSeleccionado.precioTotal : Math.round(pernilSeleccionado.precioTotal / 2);
+            const montoMP = Math.round(baseMonto * factorMP);
+
+            const conceptoTexto = esTotal
+                ? `Pernil de Cerdo (Pago Total 100%) - ${pernilSeleccionado.nombre}`
+                : `Pernil de Cerdo (Seña 50%) - ${pernilSeleccionado.nombre}`;
+
+            try {
+                const initPoint = await generarLinkMercadoPago({
+                    monto: montoMP,
+                    concepto: conceptoTexto,
+                    tipoPago: tipoPago,
+                    clienteNombre: "Cliente Pernil",
+                    successUrl: window.location.href.split('?')[0] + '?pago=exito'
+                });
+
+                if (initPoint) {
+                    window.location.href = initPoint;
+                } else {
+                    alert('No se pudo generar el enlace de pago.');
+                    if (btnTarget) {
+                        btnTarget.disabled = false;
+                        btnTarget.innerHTML = originalText;
+                    }
+                }
+            } catch (e) {
+                alert('No se pudo generar el enlace de pago: ' + (e.message || 'Error de conexión'));
+                if (btnTarget) {
+                    btnTarget.disabled = false;
+                    btnTarget.innerHTML = originalText;
+                }
+            }
+        }
 
             const esTotal = (modo === 'mp_total');
             const tipoPago = esTotal ? 'pago_total' : 'sena_50';
