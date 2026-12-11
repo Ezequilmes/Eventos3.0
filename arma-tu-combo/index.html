@@ -708,25 +708,33 @@
                                     </div>
                                 </div>
 
-                                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-xs space-y-2">
-                                    <p class="text-xs font-black text-green-400 uppercase italic">Datos para transferir:</p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                        <div class="bg-slate-800 p-2.5 rounded-lg flex justify-between items-center">
-                                            <div>
-                                                <p class="text-[8px] text-slate-400 font-black uppercase">Alias MP</p>
-                                                <p class="font-black text-white text-xs">tres.cero.mp</p>
+                                <div class="space-y-2">
+                                    <button type="button" onclick="toggleDatosBancarios()" class="w-full bg-slate-900 hover:bg-slate-800 text-green-400 font-black py-2.5 px-4 rounded-xl uppercase text-[10px] tracking-wider transition border border-green-500/30 flex items-center justify-between cursor-pointer">
+                                        <span>💳 Ver Alias y CVU para Transferencia</span>
+                                        <span id="banco_arrow">▼</span>
+                                    </button>
+                                </div>
+                                <div id="content-datos-bancarios" class="hidden space-y-3 pt-2">
+                                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-xs space-y-2">
+                                        <p class="text-xs font-black text-green-400 uppercase italic">Datos para transferir:</p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            <div class="bg-slate-800 p-2.5 rounded-lg flex justify-between items-center">
+                                                <div>
+                                                    <p class="text-[8px] text-slate-400 font-black uppercase">Alias MP</p>
+                                                    <p class="font-black text-white text-xs">tres.cero.mp</p>
+                                                </div>
+                                                <button type="button" onclick="copiarAlias('tres.cero.mp', this)" class="bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded text-[9px] font-black cursor-pointer">Copiar</button>
                                             </div>
-                                            <button type="button" onclick="copiarAlias('tres.cero.mp', this)" class="bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded text-[9px] font-black">Copiar</button>
-                                        </div>
-                                        <div class="bg-slate-800 p-2.5 rounded-lg flex justify-between items-center">
-                                            <div>
-                                                <p class="text-[8px] text-slate-400 font-black uppercase">CVU / CBU</p>
-                                                <p class="font-black text-white text-[10px]">0000003100109736830548</p>
+                                            <div class="bg-slate-800 p-2.5 rounded-lg flex justify-between items-center">
+                                                <div>
+                                                    <p class="text-[8px] text-slate-400 font-black uppercase">CVU / CBU</p>
+                                                    <p class="font-black text-white text-[10px]">0000003100109736830548</p>
+                                                </div>
+                                                <button type="button" onclick="copiarAlias('0000003100109736830548', this)" class="bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded text-[9px] font-black cursor-pointer">Copiar</button>
                                             </div>
-                                            <button type="button" onclick="copiarAlias('0000003100109736830548', this)" class="bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded text-[9px] font-black">Copiar</button>
                                         </div>
+                                        <p class="text-[10px] text-slate-300 font-bold">Titular: Fernando Ezequiel Mazzera</p>
                                     </div>
-                                    <p class="text-[10px] text-slate-300 font-bold">Titular: Fernando Ezequiel Mazzera</p>
                                 </div>
 
                                 <button type="button" onclick="enviarWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-3.5 px-3 rounded-xl uppercase text-[11px] sm:text-xs leading-snug transition shadow-lg flex items-center justify-center gap-2 text-center">
@@ -1394,6 +1402,9 @@
             }
             document.getElementById("resumenContenido").innerHTML = resumenHTML;
 
+            // Actualizar Sticky Footer móvil (Paso 4)
+            actualizarStickyFooter(total, unidadesTotales);
+
             return { total, sena: sena50 };
         }
 
@@ -1455,11 +1466,51 @@
             }
         }
 
-        function copiarAlias(txt, btn) {
-            navigator.clipboard.writeText(txt);
-            const orig = btn.innerText;
-            btn.innerText = "¡Copiado!";
-            setTimeout(() => btn.innerText = orig, 2000);
+        function toggleDatosBancarios() {
+            const box = document.getElementById("content-datos-bancarios");
+            const arrow = document.getElementById("banco_arrow");
+            if (!box) return;
+            if (box.classList.contains("hidden")) {
+                box.classList.remove("hidden");
+                if (arrow) arrow.innerText = "▲";
+            } else {
+                box.classList.add("hidden");
+                if (arrow) arrow.innerText = "▼";
+            }
+        }
+
+        function scrollToResumen() {
+            const ticket = document.getElementById("precio-estimado") || document.querySelector(".bg-slate-900.rounded-\\[3rem\\]");
+            if (ticket) {
+                ticket.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function actualizarStickyFooter(total, unidades) {
+            const footer = document.getElementById("sticky-footer-movil");
+            const totalTxt = document.getElementById("sf-total-txt");
+            const promoTxt = document.getElementById("sf-promo-txt");
+            const progressBar = document.getElementById("sf-progress-bar");
+            if (!footer || !totalTxt) return;
+
+            totalTxt.innerText = "$" + Math.round(total).toLocaleString('es-AR');
+
+            const umbral = 45;
+            const porcentaje = Math.min(100, Math.round((unidades / umbral) * 100));
+            if (progressBar) progressBar.style.width = porcentaje + "%";
+
+            if (unidades >= umbral) {
+                if (promoTxt) {
+                    promoTxt.innerText = "🎉 ¡10% OFF DESBLOQUEADO!";
+                    promoTxt.className = "text-[9px] font-black text-emerald-400 uppercase tracking-tighter animate-pulse";
+                }
+            } else {
+                const faltan = umbral - unidades;
+                if (promoTxt) {
+                    promoTxt.innerText = `Faltan ${faltan}u. para 10% OFF`;
+                    promoTxt.className = "text-[9px] font-bold text-amber-400 uppercase tracking-tighter";
+                }
+            }
         }
 
         async function generarLinkMercadoPago({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl }) {
@@ -1643,6 +1694,23 @@
             }
         }
     </script>
+
+    <!-- PASO 4: BARRA FLOTANTE INTELIGENTE (STICKY FOOTER MÓVIL) -->
+    <div id="sticky-footer-movil" class="fixed bottom-16 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 border-t border-red-600/30 shadow-2xl md:hidden flex items-center justify-between gap-3">
+        <div class="flex-1">
+            <div class="flex justify-between items-center mb-1">
+                <span id="sf-total-txt" class="text-sm font-black italic tracking-tight text-red-500">$0</span>
+                <span id="sf-promo-txt" class="text-[9px] font-bold text-amber-400 uppercase tracking-tighter">Faltan unidades para 10% OFF</span>
+            </div>
+            <!-- Barra de Progreso Promo -->
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="sf-progress-bar" class="bg-gradient-to-r from-red-600 to-amber-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+        <button type="button" onclick="scrollToResumen()" class="bg-red-600 hover:bg-red-700 text-white font-black px-4 py-2.5 rounded-xl uppercase text-[10px] tracking-wider transition shadow-lg whitespace-nowrap cursor-pointer">
+            Ver Resumen 👇
+        </button>
+    </div>
 
     <!-- Barra de Navegación Móvil Flotante -->
     <nav class="app-bottom-bar">
