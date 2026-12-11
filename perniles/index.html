@@ -560,36 +560,6 @@
             }
         }
 
-            const esTotal = (modo === 'mp_total');
-            const tipoPago = esTotal ? 'pago_total' : 'sena_50';
-            const baseMonto = esTotal ? pernilSeleccionado.precioTotal : Math.round(pernilSeleccionado.precioTotal / 2);
-            const montoMP = Math.round(baseMonto * factorMP);
-
-            const conceptoTexto = esTotal
-                ? `Pernil de Cerdo (Pago Total 100%) - ${pernilSeleccionado.nombre}`
-                : `Pernil de Cerdo (Seña 50%) - ${pernilSeleccionado.nombre}`;
-
-            try {
-                const initPoint = await generarLinkMercadoPago({
-                    monto: montoMP,
-                    concepto: conceptoTexto,
-                    tipoPago: tipoPago,
-                    clienteNombre: "Cliente Pernil",
-                    successUrl: window.location.href.split('?')[0] + '?pago=exito'
-                });
-
-                if (initPoint) {
-                    window.location.href = initPoint;
-                } else {
-                    alert('No se pudo generar el link de pago.');
-                }
-            } catch (e) {
-                alert('No se pudo generar el link de pago: ' + (e.message || 'Error de conexión'));
-            }
-        }
-            }
-        }
-
         function enviarWhatsappPostPago() {
             const cliente = document.getElementById("pernil_cliente").value || "Cliente";
             const telefono = document.getElementById("pernil_telefono").value || "Sin especificar";
