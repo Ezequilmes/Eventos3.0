@@ -209,8 +209,47 @@
                         </div>
                     </div>
 
+                    <!-- PASO 1: ACORDEÓN GUÍA RÁPIDA + BARRA HORIZONTAL DE ANCLAS (PILLS) -->
+                    <div class="mb-10 space-y-4">
+                        <div class="bg-slate-900 text-white rounded-3xl p-5 border border-red-500/30 shadow-lg">
+                            <button type="button" onclick="toggleGuiaCantidades()" class="w-full flex items-center justify-between font-black uppercase text-xs sm:text-sm text-red-400 tracking-wider cursor-pointer">
+                                <span class="flex items-center gap-2">💡 ¿No sabés cuánto calcular? Ver guía rápida por persona</span>
+                                <span id="guia_arrow" class="text-slate-400 transition-transform">▼</span>
+                            </button>
+                            <div id="guia_cantidades_content" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-300">
+                                <p class="font-medium">Nuestra recomendación según la duración y estilo del evento:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700">
+                                        <strong class="text-white uppercase block mb-1 font-black">🍿 Picada / Previa (2 hs)</strong>
+                                        <p class="text-slate-400">6 a 8 bocados salados por invitado.</p>
+                                    </div>
+                                    <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700">
+                                        <strong class="text-red-400 uppercase block mb-1 font-black">🎉 Cumpleaños (4 hs)</strong>
+                                        <p class="text-slate-400">3 triples de miga + 3.5 bocados calientes + Pernil.</p>
+                                    </div>
+                                    <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700">
+                                        <strong class="text-white uppercase block mb-1 font-black">👑 Gran Festejo (6+ hs)</strong>
+                                        <p class="text-slate-400">Tabla de fiambres + bocados + Pernil + plato principal.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barra Horizontal Deslizable (Pills Scroll-X) -->
+                        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto whitespace-nowrap scrollbar-none pb-1 flex gap-2">
+                            <a href="#sec-tablas" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Tablas y Miga</a>
+                            <a href="#sec-finger" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Finger Food</a>
+                            <a href="#sec-especialidades" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Especialidades</a>
+                            <a href="#sec-pinchos" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Pinchos</a>
+                            <a href="#sec-tacos" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Tacos Party</a>
+                            <a href="#sec-pernil" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Pernil de Cerdo</a>
+                            <a href="#sec-plato" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Plato Principal</a>
+                            <a href="#sec-staff" class="inline-block bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 text-[11px] font-black uppercase px-4 py-2.5 rounded-full transition shadow-sm">Personal Staff</a>
+                        </div>
+                    </div>
+
                     <!-- 2. SECCIÓN 1: TABLAS GOURMET Y SÁNDWICHES DE MIGA -->
-                    <h3 class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">1. Tablas Gourmet y Sándwiches de Miga</h3>
+                    <h3 id="sec-tablas" class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">1. Tablas Gourmet y Sándwiches de Miga</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                         <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100">
                             <label class="font-black text-sm text-slate-800 mb-1 block uppercase italic">Tabla de Fiambres Clásica Premium</label>
@@ -649,6 +688,19 @@
             } else {
                 panel.classList.add("hidden");
                 if (arrow) arrow.innerText = "Calcular ▼";
+            }
+        }
+
+        function toggleGuiaCantidades() {
+            const content = document.getElementById("guia_cantidades_content");
+            const arrow = document.getElementById("guia_arrow");
+            if (!content) return;
+            if (content.classList.contains("hidden")) {
+                content.classList.remove("hidden");
+                if (arrow) arrow.innerText = "▲";
+            } else {
+                content.classList.add("hidden");
+                if (arrow) arrow.innerText = "▼";
             }
         }
 
