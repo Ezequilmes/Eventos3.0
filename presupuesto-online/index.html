@@ -583,7 +583,18 @@
             const senaMP = Math.round(seña * factorMP);
 
             document.getElementById("precio-estimado").innerText = "$" + Math.round(totalFinal).toLocaleString('es-AR');
-            document.getElementById("resumen-base").innerHTML = "<span>Menú Seleccionado:</span> <strong class='text-red-400 uppercase italic'>" + servicioActivo.name + " (" + personas + " pers.)</strong>";
+            let menuTexto = servicioActivo.name + " (" + personas + " pers.)";
+            const sName = servicioActivo.name.toLowerCase();
+            if (sName.includes("pizza")) {
+                menuTexto = "Pizza Party (Bruschettas + Empanadas de carne y pollo + Pizza libre: Muzzarella | Jamón | Jamón y Morrones | Fugazzeta | Verdura | Napolitana | Choclo | Rúcula | Cebolla con Muzza | Cheddar) - " + personas + " pers.";
+            } else if (sName.includes("tacos")) {
+                menuTexto = "Tacos Party (Bruschettas Gourmet + Pernil + Tacos Libres: Cerdo, Pollo, Verdura) - " + personas + " pers.";
+            } else if (sName.includes("pernil")) {
+                menuTexto = "Pernil Party Full (Tabla de fiambres + Pizzetas y empanadas + Pernil de cerdo con figazitas y salsas) - " + personas + " pers.";
+            } else if (sName.includes("disco")) {
+                menuTexto = "Disco Party (Tabla de fiambres + Pizzetas y empanadas + Chorizo a la pomarola y Pollo al disco) - " + personas + " pers.";
+            }
+            document.getElementById("resumen-base").innerHTML = "<span>Menú Seleccionado:</span> <strong class='text-red-400 uppercase italic'>" + menuTexto + "</strong>";
             document.getElementById("resumen-adicionales").innerHTML = "<span>Adicionales:</span> <strong class='text-red-400'>" + (adicionalesElegidos.length > 0 ? adicionalesElegidos.join(", ") : "Ninguno") + "</strong>";
             document.getElementById("zona-mostrada").innerHTML = "<span>Cobertura en:</span> <strong>" + zonaActiva.name + "</strong>";
 
