@@ -563,7 +563,7 @@
                         <div class="absolute top-0 left-0 w-full h-2 bg-red-600"></div>
 
                         <div class="text-center mb-10">
-                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-red-500 mb-2">Total Estimado Productos</p>
+                            <p id="lblTotalTitulo" class="text-[10px] font-black uppercase tracking-[0.4em] text-red-500 mb-2">TOTAL (0 productos)</p>
                             <div id="txtTotal" class="text-6xl md:text-8xl font-black italic tracking-tighter leading-none">$0</div>
                         </div>
 
@@ -1286,6 +1286,10 @@
             const totalMP = Math.round(total * factorMP);
 
             // Actualizar elementos visuales del DOM
+            const lblTitulo = document.getElementById("lblTotalTitulo");
+            if (lblTitulo) {
+                lblTitulo.innerText = `TOTAL (${unidadesTotales} ${unidadesTotales === 1 ? 'producto' : 'productos'})`;
+            }
             document.getElementById("txtTotal").innerText = "$" + Math.round(total).toLocaleString('es-AR');
             document.getElementById("txtSeña").innerText = "$" + sena50.toLocaleString('es-AR');
             document.getElementById("txt-sena-transf").innerText = `Seña 50%: $${sena50.toLocaleString('es-AR')}`;
