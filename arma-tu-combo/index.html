@@ -560,15 +560,27 @@
                     <!-- 6. SECCIÓN 5: TACOS PARTY (OPCIONAL) -->
                     <h3 id="sec-tacos" style="scroll-margin-top: 110px;" class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">5. Tacos Party (Opcional)</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center">
+                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center flex flex-col items-center">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer group shadow-sm bg-slate-200 mb-2" onclick="abrirLightbox('./img/productos/tacos.jpg', 'Tacos Party', 'Estación de tacos mexicanos libres en vivo.')">
+                                <img src="./img/productos/tacos.jpg" alt="Tacos" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/tacos-1.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Cerdo</label>
                             <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_cerdo" data-nombre="Tacos Cerdo" value="0" min="0" oninput="calcular()">
                         </div>
-                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center">
+                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center flex flex-col items-center">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer group shadow-sm bg-slate-200 mb-2" onclick="abrirLightbox('./img/productos/tacos.jpg', 'Tacos Party', 'Estación de tacos mexicanos libres en vivo.')">
+                                <img src="./img/productos/tacos.jpg" alt="Tacos" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/tacos-1.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Pollo</label>
                             <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_pollo" data-nombre="Tacos Pollo" value="0" min="0" oninput="calcular()">
                         </div>
-                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center">
+                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center flex flex-col items-center">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer group shadow-sm bg-slate-200 mb-2" onclick="abrirLightbox('./img/productos/tacos.jpg', 'Tacos Party', 'Estación de tacos mexicanos libres en vivo.')">
+                                <img src="./img/productos/tacos.jpg" alt="Tacos" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/tacos-1.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Verdura</label>
                             <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_verdura" data-nombre="Tacos Verdura" value="0" min="0" oninput="calcular()">
                         </div>
@@ -581,8 +593,14 @@
                     <!-- 7. SECCIÓN 6: PERNILES HORNEADOS -->
                     <h3 id="sec-pernil" style="scroll-margin-top: 110px;" class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">6. Perniles Horneados (Con panes y 3 salsas artesanales)</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 items-end">
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">Seleccioná el tamaño deseado</label>
+                        <div class="md:col-span-2 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-sm bg-slate-200" onclick="abrirLightbox('./img/productos/pernil.jpg', 'Pernil de Cerdo', 'Pernil horneado artesanalmente con figazitas y salsas.')">
+                                    <img src="./img/productos/pernil.jpg" alt="Pernil" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/pernil-1.jpg'">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                                </div>
+                                <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">Seleccioná el tamaño deseado</label>
+                            </div>
                             <select id="sp_pernil_tipo" onchange="calcular()" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl font-bold focus:border-red-600 outline-none appearance-none cursor-pointer">
                                 <option value="0">No agregar pernil</option>
                                 <option value="85000" data-nombre="Pernil CHICO">Pernil CHICO - $85.000 (Rinde ~10-15 pers. / 50 figazas)</option>
