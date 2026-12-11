@@ -248,6 +248,88 @@
                         </div>
                     </div>
 
+                    <!-- PASO 2: CARRUSEL DE COMBOS SUGERIDOS -->
+                    <div class="mb-12">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-[9px] font-black uppercase text-red-600 tracking-widest block">Selección Rápida</span>
+                                <h3 class="text-base sm:text-lg font-black italic uppercase text-slate-900 tracking-tight">Combos Listos para Elegir (Deslizá 👉)</h3>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">1 toque y se autocompleta</span>
+                        </div>
+
+                        <!-- Carrusel Scroll-Snap Tactil -->
+                        <div class="-mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto flex gap-4 pb-4 snap-x snap-mandatory scrollbar-none">
+
+                            <!-- Tarjeta 1: Cumpleaños Clásico -->
+                            <div class="min-w-[280px] sm:min-w-[320px] bg-slate-900 text-white rounded-[2rem] p-6 shadow-xl border border-red-500/30 flex flex-col justify-between snap-start relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-2xl"></div>
+                                <div class="relative z-10 space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-red-600 text-white text-[9px] font-black uppercase px-3 py-1 rounded-full">Recomendado</span>
+                                        <span class="text-xs font-black text-amber-400">~15 a 20 Personas</span>
+                                    </div>
+                                    <h4 class="text-lg font-black uppercase italic tracking-tight">Cumpleaños Clásico</h4>
+                                    <p class="text-[11px] text-slate-300 font-medium">36 Sándwiches de miga + 25 Pizzetas + 24 Empanadas de carne.</p>
+                                </div>
+                                <div class="relative z-10 pt-6 mt-4 border-t border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase block">Rendimiento Ideal</span>
+                                        <span class="text-xs font-black text-white">Equilibrio perfecto</span>
+                                    </div>
+                                    <button type="button" onclick="cargarComboPreset({ miga: 36, pizzetas: 25, empCarne: 24 })" class="bg-red-600 hover:bg-red-700 text-white font-black px-4 py-3 rounded-xl uppercase text-[10px] tracking-wider transition shadow-lg cursor-pointer">
+                                        Cargar Combo ⚡
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta 2: Fiesta Popular -->
+                            <div class="min-w-[280px] sm:min-w-[320px] bg-slate-900 text-white rounded-[2rem] p-6 shadow-xl border border-slate-700 flex flex-col justify-between snap-start relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl"></div>
+                                <div class="relative z-10 space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-blue-600 text-white text-[9px] font-black uppercase px-3 py-1 rounded-full">Más Variedad</span>
+                                        <span class="text-xs font-black text-amber-400">~30 a 35 Personas</span>
+                                    </div>
+                                    <h4 class="text-lg font-black uppercase italic tracking-tight">Fiesta Popular</h4>
+                                    <p class="text-[11px] text-slate-300 font-medium">48 Sándwiches de miga + 40 Pizzetas + 24 Emp. Carne + 24 Emp. Pollo + 20 Chips J&Q.</p>
+                                </div>
+                                <div class="relative z-10 pt-6 mt-4 border-t border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase block">Rendimiento Ideal</span>
+                                        <span class="text-xs font-black text-white">Surtido abundante</span>
+                                    </div>
+                                    <button type="button" onclick="cargarComboPreset({ miga: 48, pizzetas: 40, empCarne: 24, empPollo: 24, chipsJQ: 20 })" class="bg-blue-600 hover:bg-blue-700 text-white font-black px-4 py-3 rounded-xl uppercase text-[10px] tracking-wider transition shadow-lg cursor-pointer">
+                                        Cargar Combo ⚡
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta 3: Gran Festejo con Pernil -->
+                            <div class="min-w-[280px] sm:min-w-[320px] bg-slate-900 text-white rounded-[2rem] p-6 shadow-xl border border-amber-500/30 flex flex-col justify-between snap-start relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-600/10 rounded-full blur-2xl"></div>
+                                <div class="relative z-10 space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-amber-600 text-slate-950 text-[9px] font-black uppercase px-3 py-1 rounded-full">Categoría Premium</span>
+                                        <span class="text-xs font-black text-amber-400">~45 a 50 Personas</span>
+                                    </div>
+                                    <h4 class="text-lg font-black uppercase italic tracking-tight">Gran Festejo con Pernil</h4>
+                                    <p class="text-[11px] text-slate-300 font-medium">Pernil Mediano (100 figazas) + Tabla Fiambres (30 pers) + 36 Sándwiches miga + 24 Empanadas.</p>
+                                </div>
+                                <div class="relative z-10 pt-6 mt-4 border-t border-slate-800 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase block">Rendimiento Ideal</span>
+                                        <span class="text-xs font-black text-white">Máximo nivel</span>
+                                    </div>
+                                    <button type="button" onclick="cargarComboPreset({ pernilTipo: '105000', pernilQty: 1, tablaPax: 30, miga: 36, empCarne: 24 })" class="bg-amber-600 hover:bg-amber-700 text-slate-950 font-black px-4 py-3 rounded-xl uppercase text-[10px] tracking-wider transition shadow-lg cursor-pointer">
+                                        Cargar Combo ⚡
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
                     <!-- 2. SECCIÓN 1: TABLAS GOURMET Y SÁNDWICHES DE MIGA -->
                     <h3 id="sec-tablas" style="scroll-margin-top: 110px;" class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">1. Tablas Gourmet y Sándwiches de Miga</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -701,6 +783,60 @@
             } else {
                 content.classList.add("hidden");
                 if (arrow) arrow.innerText = "▼";
+            }
+        }
+
+        function cargarComboPreset(combo) {
+            document.querySelectorAll('.sp-input, .sp-taco').forEach(inp => inp.value = 0);
+            const tablaPax = document.getElementById("sp_tabla_pax");
+            if (tablaPax) tablaPax.value = 0;
+
+            const pernilTipo = document.getElementById("sp_pernil_tipo");
+            const pernilQty = document.getElementById("sp_pernil_qty");
+            if (pernilTipo) pernilTipo.value = "0";
+            if (pernilQty) pernilQty.value = "1";
+
+            if (combo.miga) {
+                const el = document.getElementById("sp_miga_unid");
+                if (el) el.value = combo.miga;
+            }
+            if (combo.pizzetas) {
+                const el = document.getElementById("sp_pizzetas");
+                if (el) el.value = combo.pizzetas;
+            }
+            if (combo.empCarne) {
+                const el = document.getElementById("sp_emp_carne");
+                if (el) el.value = combo.empCarne;
+            }
+            if (combo.empPollo) {
+                const el = document.getElementById("sp_emp_pollo");
+                if (el) el.value = combo.empPollo;
+            }
+            if (combo.chipsJQ) {
+                const el = document.getElementById("sp_chips_jq");
+                if (el) el.value = combo.chipsJQ;
+            }
+            if (combo.tablaPax) {
+                const el = document.getElementById("sp_tabla_pax");
+                if (el) el.value = combo.tablaPax;
+            }
+            if (combo.pernilTipo) {
+                if (pernilTipo) pernilTipo.value = combo.pernilTipo;
+            }
+            if (combo.pernilQty) {
+                if (pernilQty) pernilQty.value = combo.pernilQty;
+            }
+
+            document.querySelectorAll("input, select").forEach(el => {
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+
+            calcular();
+
+            const ticket = document.getElementById("precio-estimado") || document.querySelector(".bg-slate-900.rounded-\\[3rem\\]");
+            if (ticket) {
+                ticket.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
