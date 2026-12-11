@@ -807,36 +807,6 @@
 
         const solicitarMercadoPago = pagarMercadoPagoPresupuesto;
 
-            const cfg = window.EVENTOS_CONFIG || { recargoMP: 8 };
-            const factorMP = 1 + (cfg.recargoMP / 100);
-
-            const baseMonto = (tipoPago === 'pago_total') ? totalNum : Math.round(totalNum / 2);
-            const montoMP = Math.round(baseMonto * factorMP);
-
-            const conceptoTexto = (tipoPago === 'pago_total')
-                ? "Presupuesto Online (Pago Total 100%) - " + servicioActivo.name
-                : "Presupuesto Online (Seña 50%) - " + servicioActivo.name;
-
-            try {
-                const initPoint = await generarLinkMercadoPago({
-                    monto: montoMP,
-                    concepto: conceptoTexto,
-                    tipoPago: tipoPago,
-                    clienteNombre: "Cliente Presupuesto",
-                    successUrl: "https://eventostrespuntocero.com.ar/gracias/"
-                });
-
-                if (initPoint) {
-                    window.location.href = initPoint;
-                } else {
-                    alert('No se pudo generar el link de pago.');
-                }
-            } catch (e) {
-                alert('No se pudo generar el link de pago: ' + (e.message || 'Error de conexión'));
-            }
-        }
-        }
-
         function enviarWhatsAppPresupuesto(modo = 'general') {
             const personas = document.getElementById("cantidad-personas").value;
             const fecha = document.getElementById("fecha-evento").value || "A confirmar";
