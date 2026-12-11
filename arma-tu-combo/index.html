@@ -377,7 +377,11 @@
                     <h3 id="sec-finger" style="scroll-margin-top: 110px;" class="text-xs font-black uppercase text-red-600 mb-6 border-b border-red-100 pb-2 italic">2. Finger Food (Listos para calentar)</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                         <!-- Pizzetas -->
-                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 gap-3">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-sm bg-slate-200" onclick="abrirLightbox('./img/productos/Pizzetas.jpeg', 'Pizzetas con Muzzarella', 'Pizzetas horneadas con abundante muzzarella y salsa de tomate casera.')">
+                                <img src="./img/productos/Pizzetas.jpeg" alt="Pizzetas" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/pizza-3.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <div class="flex-1">
                                 <p class="font-black text-sm text-slate-800 uppercase italic">Pizzetas con Muzzarella</p>
                                 <p class="text-[9px] text-slate-400 font-bold uppercase" id="lbl_sp_pizzetas">$1.920 c/u (Mayorista $1.560 x100+)</p>
@@ -385,7 +389,11 @@
                             <input type="number" class="sp-input w-20 p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_pizzetas" data-nombre="Pizzetas" data-precio="1920" data-precio-100="1560" value="0" min="0" oninput="calcular()">
                         </div>
                         <!-- Empanadas Carne -->
-                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 gap-3">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-sm bg-slate-200" onclick="abrirLightbox('./img/productos/Empanadas.JPG', 'Empanadas de Carne', 'Empanadas artesanales cortadas a cuchillo y horneadas.')">
+                                <img src="./img/productos/Empanadas.JPG" alt="Empanadas Carne" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/pernil-1.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <div class="flex-1">
                                 <p class="font-black text-sm text-slate-800 uppercase italic">Empanadas de Carne</p>
                                 <p class="text-[9px] text-slate-400 font-bold uppercase" id="lbl_sp_emp_carne">Promo x50 $1.680 | Mayorista x100 $1.620</p>
@@ -393,7 +401,11 @@
                             <input type="number" class="sp-input w-20 p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_emp_carne" data-nombre="Empanadas Carne" data-precio="1740" data-precio-50="1680" data-precio-100="1620" value="0" min="0" oninput="calcular()">
                         </div>
                         <!-- Empanadas Pollo -->
-                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 gap-3">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-sm bg-slate-200" onclick="abrirLightbox('./img/productos/Empanadas.JPG', 'Empanadas de Pollo', 'Rellenas de pollo jugoso y especias seleccionadas.')">
+                                <img src="./img/productos/Empanadas.JPG" alt="Empanadas Pollo" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/pernil-1.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <div class="flex-1">
                                 <p class="font-black text-sm text-slate-800 uppercase italic">Empanadas de Pollo</p>
                                 <p class="text-[9px] text-slate-400 font-bold uppercase" id="lbl_sp_emp_pollo">Promo x50 $1.680 | Mayorista x100 $1.620</p>
@@ -401,7 +413,11 @@
                             <input type="number" class="sp-input w-20 p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_emp_pollo" data-nombre="Empanadas Pollo" data-precio="1740" data-precio-50="1680" data-precio-100="1620" value="0" min="0" oninput="calcular()">
                         </div>
                         <!-- Canastitas -->
-                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 gap-3">
+                            <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-sm bg-slate-200" onclick="abrirLightbox('./img/productos/Canastitas de verdura.JPG', 'Canastitas Surtidas', 'Canastitas de masa crocante con variedad de rellenos.')">
+                                <img src="./img/productos/Canastitas de verdura.JPG" alt="Canastitas" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='../img/pizza-3.jpg'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
+                            </div>
                             <div class="flex-1">
                                 <p class="font-black text-sm text-slate-800 uppercase italic">Canastitas Verdura, Humita, Caprese</p>
                                 <p class="text-[9px] text-slate-400 font-bold uppercase" id="lbl_sp_canas_verdura">Promo x50 $1.680 | Mayorista x100 $1.500</p>
