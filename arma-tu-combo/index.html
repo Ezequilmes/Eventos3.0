@@ -1611,7 +1611,7 @@
             const CLIENT_SECRET = "TpjvEkyKd5otcRfeaVH2DOk2GONonbxq";
 
             try {
-                const res = await fetch('https://huhigdlbztpqwtfyznya.supabase.co/functions/v1/crear-preferencia-mp', {
+                const res = await fetch('https://panel.eventostrespuntocero.com.ar/api/crear-preferencia-mp', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1630,7 +1630,7 @@
                     if (data.init_point) return data.init_point;
                 }
             } catch (e) {
-                console.warn("Supabase endpoint inaccesible, ejecutando fallback directo MP:", e);
+                console.warn("Panel endpoint inaccesible, intentando respaldos:", e);
             }
 
             let accessToken = "";
