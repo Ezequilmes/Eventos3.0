@@ -28,6 +28,7 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/precios-override.js?v=3"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../img/logo.png">
@@ -661,6 +662,18 @@
                             <div id="txtTotal" class="text-6xl md:text-8xl font-black italic tracking-tighter leading-none">$0</div>
                         </div>
 
+                        <!-- MÓDULO DE CUPÓN DE DESCUENTO -->
+                        <div class="bg-white/5 p-4 rounded-3xl border border-white/10 mb-8 space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-300 block">🎟️ ¿Tenés un código de cupón de descuento?</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-cupon" placeholder="EJ: VERANO2026" class="flex-1 p-3.5 bg-slate-800 border border-slate-700 rounded-xl font-black text-xs text-white uppercase outline-none focus:border-red-500 transition">
+                                <button type="button" onclick="aplicarCupon()" class="bg-red-600 hover:bg-red-700 text-white font-black px-5 py-3.5 rounded-xl uppercase text-[10px] tracking-wider transition shadow cursor-pointer">
+                                    Aplicar
+                                </button>
+                            </div>
+                            <p id="msg-cupon" class="text-[10px] font-bold italic"></p>
+                        </div>
+
                         <div id="resumenContenido" class="bg-white/5 rounded-3xl p-6 md:p-10 text-[11px] space-y-4 mb-8 border border-white/5 uppercase italic font-bold">
                             <!-- Detalle dinámico -->
                         </div>
@@ -1139,6 +1152,43 @@
             }
         }
 
+        let cuponAplicadoPorcentaje = 0;
+        let cuponNombreAplicado = "";
+
+        function aplicarCupon() {
+            const codigoInput = document.getElementById("input-cupon");
+            const msgEl = document.getElementById("msg-cupon");
+            if (!codigoInput || !msgEl) return;
+
+            const codigoIngresado = codigoInput.value.trim().toUpperCase();
+            const cfg = window.EVENTOS_CONFIG || {};
+            const configCodigo = (cfg.cuponCodigo || "").toUpperCase();
+            const configDesc = cfg.cuponDescuento || 0;
+
+            if (!codigoIngresado) {
+                cuponAplicadoPorcentaje = 0;
+                cuponNombreAplicado = "";
+                msgEl.innerText = "Por favor ingresá un código de cupón.";
+                msgEl.className = "text-[10px] font-bold text-amber-400 italic";
+                calcular();
+                return;
+            }
+
+            if (configCodigo && codigoIngresado === configCodigo && configDesc > 0) {
+                cuponAplicadoPorcentaje = configDesc;
+                cuponNombreAplicado = codigoIngresado;
+                msgEl.innerText = `🎉 ¡Cupón '${codigoIngresado}' aplicado con éxito! (${configDesc}% OFF)`;
+                msgEl.className = "text-[10px] font-black text-emerald-400 italic";
+                calcular();
+            } else {
+                cuponAplicadoPorcentaje = 0;
+                cuponNombreAplicado = "";
+                msgEl.innerText = "❌ Código de cupón inválido o expirado.";
+                msgEl.className = "text-[10px] font-bold text-red-400 italic";
+                calcular();
+            }
+        }
+
         function enviarSimulacionWhatsApp() {
             if (recomendacionActual.miga <= 0) simularCantidades();
 
@@ -1388,6 +1438,13 @@
             if (unidadesTotales > cfg.umbralVolumen) {
                 total *= factorDesc;
                 descuentoAplicado = true;
+            }
+
+            // Aplicar descuento por cupón si está activo
+            if (typeof cuponAplicadoPorcentaje !== 'undefined' && cuponAplicadoPorcentaje > 0) {
+                const factorCupon = 1 - (cuponAplicadoPorcentaje / 100);
+                total *= factorCupon;
+                resumenHTML += `<div class="text-emerald-400 text-center font-bold mt-2 border-t border-white/10 pt-2">🎟️ ¡Cupón '${cuponNombreAplicado}' (${cuponAplicadoPorcentaje}% OFF) aplicado!</div>`;
             }
 
             if (resumenHTML === "") {
