@@ -1164,12 +1164,23 @@
             const cfg = window.EVENTOS_CONFIG || {};
             const configCodigo = (cfg.cuponCodigo || "").toUpperCase();
             const configDesc = cfg.cuponDescuento || 0;
+            const configValidez = cfg.cuponValidez || "2026-12-31";
 
             if (!codigoIngresado) {
                 cuponAplicadoPorcentaje = 0;
                 cuponNombreAplicado = "";
                 msgEl.innerText = "Por favor ingresá un código de cupón.";
                 msgEl.className = "text-[10px] font-bold text-amber-400 italic";
+                calcular();
+                return;
+            }
+
+            const hoy = new Date().toISOString().split('T')[0];
+            if (configValidez && hoy > configValidez) {
+                cuponAplicadoPorcentaje = 0;
+                cuponNombreAplicado = "";
+                msgEl.innerText = "❌ Este cupón de descuento ya ha expirado.";
+                msgEl.className = "text-[10px] font-bold text-red-400 italic";
                 calcular();
                 return;
             }
@@ -1429,14 +1440,20 @@
                 txtLogistica.innerText = "Envío a domicilio (A cotizar por WhatsApp)";
             }
 
-            // Aplicar descuento por volumen si supera el umbral configurable
-            const cfg = window.EVENTOS_CONFIG || { recargoMP: 8, descuentoVolumen: 10, umbralVolumen: 45 };
-            const factorDesc = 1 - (cfg.descuentoVolumen / 100);
+            // Aplicar descuento por volumen por tiers (100u -> 10% OFF, 130u -> 20% OFF)
+            const cfg = window.EVENTOS_CONFIG || { recargoMP: 8, umbralTier1: 100, descTier1: 10, umbralTier2: 130, descTier2: 20 };
             const factorMP = 1 + (cfg.recargoMP / 100);
 
+            let descVolumenPct = 0;
+            if (unidadesTotales >= (cfg.umbralTier2 || 130)) {
+                descVolumenPct = cfg.descTier2 || 20;
+            } else if (unidadesTotales >= (cfg.umbralTier1 || 100)) {
+                descVolumenPct = cfg.descTier1 || 10;
+            }
+
             let descuentoAplicado = false;
-            if (unidadesTotales > cfg.umbralVolumen) {
-                total *= factorDesc;
+            if (descVolumenPct > 0) {
+                total *= (1 - (descVolumenPct / 100));
                 descuentoAplicado = true;
             }
 
@@ -1450,10 +1467,10 @@
             if (resumenHTML === "") {
                 resumenHTML = `<div class="text-center text-slate-400 italic">Ningún producto seleccionado todavía.</div>`;
                 if (descuentoAplicado) {
-                    resumenHTML += `<div class="text-green-400 text-center font-bold mt-2">¡${cfg.descuentoVolumen}% OFF aplicado por superar ${cfg.umbralVolumen} unidades!</div>`;
+                    resumenHTML += `<div class="text-green-400 text-center font-bold mt-2">¡${descVolumenPct}% OFF aplicado por volumen (${unidadesTotales} unidades)!</div>`;
                 }
             } else if (descuentoAplicado) {
-                resumenHTML += `<div class="text-green-400 text-center font-bold mt-2 border-t border-white/10 pt-2">🎉 ¡${cfg.descuentoVolumen}% OFF aplicado por superar ${cfg.umbralVolumen} unidades totales!</div>`;
+                resumenHTML += `<div class="text-green-400 text-center font-bold mt-2 border-t border-white/10 pt-2">🎉 ¡${descVolumenPct}% OFF aplicado por volumen (${unidadesTotales} unidades totales)!</div>`;
             }
 
             if (hayErrorMultiplo) {

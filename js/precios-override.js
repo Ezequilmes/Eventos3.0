@@ -6,11 +6,14 @@
         // Exponer configuración global accesible por calcular() y los botones
         window.EVENTOS_CONFIG = {
             recargoMP: precios.recargo_mp !== undefined ? parseFloat(precios.recargo_mp) : 8,
-            descuentoVolumen: precios.descuento_volumen !== undefined ? parseFloat(precios.descuento_volumen) : 10,
-            umbralVolumen: precios.umbral_volumen !== undefined ? parseInt(precios.umbral_volumen) : 45,
+            umbralTier1: precios.umbral_tier1 !== undefined ? parseInt(precios.umbral_tier1) : 100,
+            descTier1: precios.desc_tier1 !== undefined ? parseFloat(precios.desc_tier1) : 10,
+            umbralTier2: precios.umbral_tier2 !== undefined ? parseInt(precios.umbral_tier2) : 130,
+            descTier2: precios.desc_tier2 !== undefined ? parseFloat(precios.desc_tier2) : 20,
             costoStaff: precios.costo_staff !== undefined ? parseInt(precios.costo_staff) : 25500,
             cuponCodigo: precios.cupon_codigo ? String(precios.cupon_codigo).trim().toUpperCase() : "VERANO2026",
-            cuponDescuento: precios.cupon_descuento !== undefined ? parseFloat(precios.cupon_descuento) : 20
+            cuponDescuento: precios.cupon_descuento !== undefined ? parseFloat(precios.cupon_descuento) : 20,
+            cuponValidez: precios.cupon_validez || "2026-12-31"
         };
 
         if (!stored) return;
