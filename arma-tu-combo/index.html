@@ -1259,11 +1259,13 @@
                 }
             });
 
-            // 1. Tabla de Fiambres (cada 10 pax = $82.500)
-            const tablaPax = parseInt(document.getElementById("sp_tabla_pax").value) || 0;
+            // 1. Tabla de Fiambres
+            const tablaInput = document.getElementById("sp_tabla_pax");
+            const tablaPax = parseInt(tablaInput.value) || 0;
             if (tablaPax > 0) {
                 let packs = tablaPax / 10;
-                let subTabla = packs * 99000;
+                let precioTabla = parseInt(tablaInput.dataset.precio) || 99000;
+                let subTabla = packs * precioTabla;
                 // Descuentos por volumen
                 if (tablaPax >= 30) subTabla *= 0.85; // 15% off
                 else if (tablaPax >= 20) subTabla *= 0.90; // 10% off
@@ -1273,10 +1275,12 @@
                 resumenHTML += `<div class="flex justify-between"><span>Tabla Fiambres (${tablaPax} pers.):</span> <strong>$${subTabla.toLocaleString('es-AR')}</strong></div>`;
             }
 
-            // 2. Sándwiches de Miga Triples ($1.850 c/u)
-            const migaUnid = parseInt(document.getElementById("sp_miga_unid").value) || 0;
+            // 2. Sándwiches de Miga Triples
+            const migaInput = document.getElementById("sp_miga_unid");
+            const migaUnid = parseInt(migaInput.value) || 0;
             if (migaUnid > 0) {
-                const subMiga = migaUnid * 2220;
+                let precioMiga = parseInt(migaInput.dataset.precio) || 2220;
+                const subMiga = migaUnid * precioMiga;
                 total += subMiga;
                 unidadesTotales += migaUnid;
                 resumenHTML += `<div class="flex justify-between"><span>Miga Triples (${migaUnid}u):</span> <strong>$${subMiga.toLocaleString('es-AR')}</strong></div>`;
