@@ -106,7 +106,10 @@
                 "sp_pinchos_caprese": { val: precios.pinchos_caprese, labelFn: v => `$${v.toLocaleString('es-AR')} por Pack (10 unidades)` },
                 "sp_pinchos_carne": { val: precios.pinchos_carne, labelFn: v => `$${v.toLocaleString('es-AR')} por Pack (10 unidades)` },
                 "sp_arrolladito_jq": { val: precios.arrolladito_jq, labelFn: v => `$${v.toLocaleString('es-AR')} c/u` },
-                "sp_arrolladito_roq": { val: precios.arrolladito_roq, labelFn: v => `$${v.toLocaleString('es-AR')} c/u` }
+                "sp_arrolladito_roq": { val: precios.arrolladito_roq, labelFn: v => `$${v.toLocaleString('es-AR')} c/u` },
+                "sp_tacos_cerdo": { val: precios.tacos },
+                "sp_tacos_pollo": { val: precios.tacos },
+                "sp_tacos_verdura": { val: precios.tacos }
             };
 
             for (const [id, cfg] of Object.entries(mapIds)) {

@@ -278,6 +278,10 @@
                         <label class="text-[10px] font-black uppercase text-slate-400">Arrolladito Roquefort ($)</label>
                         <input type="number" id="p_arrolladito_roq" value="26040" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-black text-green-400 outline-none">
                     </div>
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-slate-400">Tacos Party c/u ($)</label>
+                        <input type="number" id="p_tacos" value="2760" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl font-black text-green-400 outline-none">
+                    </div>
                 </div>
             </div>
 
@@ -374,7 +378,7 @@
                     "miga_especial", "pizzetas", "emp_carne", "emp_pollo", "canas_verdura",
                     "chips_jq", "chips_pollo", "medialunas_jq", "figa_pollo", "figa_rucula",
                     "figa_carne", "figa_pernil", "pinchos_caprese", "pinchos_carne",
-                    "arrolladito_jq", "arrolladito_roq", "tabla_pax", "miga_unid",
+                    "arrolladito_jq", "arrolladito_roq", "tabla_pax", "miga_unid", "tacos",
                     "srv_pizza", "srv_tacos", "srv_pernil", "srv_disco",
                     "adic_tabla", "adic_pernil", "adic_miga", "costo_staff",
                     "zona_sur", "zona_caba", "zona_norte", "zona_oeste", "zona_laplata"
@@ -428,7 +432,8 @@
                 pinchos_caprese: parseInt(document.getElementById("p_pinchos_caprese").value) || 7200,
                 pinchos_carne: parseInt(document.getElementById("p_pinchos_carne").value) || 10500,
                 arrolladito_jq: parseInt(document.getElementById("p_arrolladito_jq").value) || 14900,
-                arrolladito_roq: parseInt(document.getElementById("p_arrolladito_roq").value) || 21700
+                arrolladito_roq: parseInt(document.getElementById("p_arrolladito_roq").value) || 21700,
+                tacos: parseInt(document.getElementById("p_tacos").value) || 2760
             };
 
             localStorage.setItem("eventos_precios_override", JSON.stringify(precios));

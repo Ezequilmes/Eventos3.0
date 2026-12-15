@@ -570,7 +570,7 @@
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
                             </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Cerdo</label>
-                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_cerdo" data-nombre="Tacos Cerdo" value="0" min="0" oninput="calcular()">
+                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_cerdo" data-nombre="Tacos Cerdo" data-precio="2760" value="0" min="0" oninput="calcular()">
                         </div>
                         <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center flex flex-col items-center">
                             <div class="relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer group shadow-sm bg-slate-200 mb-2" onclick="abrirLightbox('../img/productos/tacos.jpg', 'Tacos Party', 'Estación de tacos mexicanos libres en vivo.')">
@@ -578,7 +578,7 @@
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
                             </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Pollo</label>
-                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_pollo" data-nombre="Tacos Pollo" value="0" min="0" oninput="calcular()">
+                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_pollo" data-nombre="Tacos Pollo" data-precio="2760" value="0" min="0" oninput="calcular()">
                         </div>
                         <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center flex flex-col items-center">
                             <div class="relative w-14 h-14 rounded-xl overflow-hidden cursor-pointer group shadow-sm bg-slate-200 mb-2" onclick="abrirLightbox('../img/productos/tacos.jpg', 'Tacos Party', 'Estación de tacos mexicanos libres en vivo.')">
@@ -586,7 +586,7 @@
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs">🔍</div>
                             </div>
                             <label class="font-black text-[10px] uppercase block mb-2 italic">Tacos Verdura</label>
-                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_verdura" data-nombre="Tacos Verdura" value="0" min="0" oninput="calcular()">
+                            <input type="number" class="sp-taco w-full p-2 border-2 border-white rounded-xl text-center font-black text-red-600 outline-none shadow-sm" id="sp_tacos_verdura" data-nombre="Tacos Verdura" data-precio="2760" value="0" min="0" oninput="calcular()">
                         </div>
                         <p class="md:col-span-3 text-[9px] text-slate-400 text-center font-bold uppercase italic">* Promo $2.000 superando las 24 unidades combinadas.</p>
                         <p class="md:col-span-3 text-[10px] text-green-600 text-center font-black uppercase italic mt-2">
@@ -1329,8 +1329,9 @@
                     const q = parseInt(tacoInput.value) || 0;
                     if (q > 0) {
                         const nombre = tacoInput.dataset.nombre;
-                        // Promo $2.000 si supera las 24 unidades combinadas
-                        const precioTaco = qtyTacosTotal >= 24 ? 2400 : 2760;
+                        const basePrecio = parseInt(tacoInput.dataset.precio) || 2760;
+                        const promoPrecio = 2400;
+                        const precioTaco = qtyTacosTotal >= 24 ? promoPrecio : basePrecio;
                         const subTaco = q * precioTaco;
                         totalTacos += subTaco;
                         resumenHTML += `<div class="flex justify-between"><span>${nombre} (${q}u):</span> <strong>$${subTaco.toLocaleString('es-AR')}</strong></div>`;
