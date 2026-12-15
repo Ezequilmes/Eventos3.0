@@ -9,8 +9,8 @@
             descuentoVolumen: precios.descuento_volumen !== undefined ? parseFloat(precios.descuento_volumen) : 10,
             umbralVolumen: precios.umbral_volumen !== undefined ? parseInt(precios.umbral_volumen) : 45,
             costoStaff: precios.costo_staff !== undefined ? parseInt(precios.costo_staff) : 25500,
-            cuponCodigo: precios.cupon_codigo ? String(precios.cupon_codigo).trim().toUpperCase() : "",
-            cuponDescuento: precios.cupon_descuento !== undefined ? parseFloat(precios.cupon_descuento) : 0
+            cuponCodigo: precios.cupon_codigo ? String(precios.cupon_codigo).trim().toUpperCase() : "VERANO2026",
+            cuponDescuento: precios.cupon_descuento !== undefined ? parseFloat(precios.cupon_descuento) : 20
         };
 
         if (!stored) return;
