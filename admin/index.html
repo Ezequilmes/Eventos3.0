@@ -692,13 +692,6 @@
             }
         }
 
-            localStorage.setItem("eventos_precios_override", JSON.stringify(precios));
-
-            const toast = document.getElementById("toast-success");
-            toast.classList.remove("hidden");
-            setTimeout(() => toast.classList.add("hidden"), 3000);
-        }
-
         function restablecerPrecios() {
             localStorage.removeItem("eventos_precios_override");
             window.location.reload();
