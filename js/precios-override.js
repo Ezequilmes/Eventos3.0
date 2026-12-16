@@ -10,6 +10,7 @@
             descTier1: precios.desc_tier1 !== undefined ? parseFloat(precios.desc_tier1) : 10,
             umbralTier2: precios.umbral_tier2 !== undefined ? parseInt(precios.umbral_tier2) : 130,
             descTier2: precios.desc_tier2 !== undefined ? parseFloat(precios.desc_tier2) : 20,
+            pernil: precios.pernil && typeof precios.pernil === "object" ? precios.pernil : {},
             costoStaff: precios.costo_staff !== undefined ? parseInt(precios.costo_staff) : 25500,
             cuponCodigo: precios.cupon_codigo ? String(precios.cupon_codigo).trim().toUpperCase() : "VERANO2026",
             cuponDescuento: precios.cupon_descuento !== undefined ? parseFloat(precios.cupon_descuento) : 20,

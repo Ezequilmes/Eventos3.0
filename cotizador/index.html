@@ -9,6 +9,7 @@
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/mercadopago-checkout.js?v=1"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
@@ -181,108 +182,8 @@
                 }
             };
 
-            const generarLinkMercadoPago = async ({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl }) => {
-                const APP_ID = "522631191598426";
-                const CLIENT_SECRET = "TpjvEkyKd5otcRfeaVH2DOk2GONonbxq";
-
-                try {
-                    const res = await fetch('https://huhigdlbztpqwtfyznya.supabase.co/functions/v1/crear-preferencia-mp', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            cliente_nombre: clienteNombre || "Cliente",
-                            cliente_telefono: clienteTelefono || "",
-                            monto: monto,
-                            concepto: concepto,
-                            tipo_pago: tipoPago,
-                            reserva_id: `RES-${Date.now()}`,
-                            success_url: successUrl
-                        })
-                    });
-
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.init_point) return data.init_point;
-                    }
-                } catch (e) {
-                    console.warn("Supabase endpoint inaccesible, ejecutando fallback directo MP:", e);
-                }
-
-                let accessToken = "";
-                try {
-                    const tokenRes = await fetch("https://api.mercadolibre.com/oauth/token", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                        body: new URLSearchParams({
-                            grant_type: "client_credentials",
-                            client_id: APP_ID,
-                            client_secret: CLIENT_SECRET
-                        })
-                    });
-
-                    if (tokenRes.ok) {
-                        const tokenData = await tokenRes.json();
-                        if (tokenData.access_token) accessToken = tokenData.access_token;
-                    }
-                } catch (e) {
-                    console.warn("OAuth token fetch error:", e);
-                }
-
-                if (!accessToken) {
-                    accessToken = "APP_USR-522631191598426-121020-ba5642b92d24d5d8528bad277a47e252-93900446";
-                }
-
-                const refId = `RES-${Date.now()}`;
-                const returnUrl = successUrl || "https://eventostrespuntocero.com.ar/gracias/";
-                const tituloItem = `Eventos Tres.Cero - ${concepto || 'Catering'}`;
-
-                const mpPayload = {
-                    items: [
-                        {
-                            id: String(refId),
-                            title: tituloItem,
-                            description: `Cliente: ${clienteNombre || 'Cliente'}`,
-                            quantity: 1,
-                            currency_id: "ARS",
-                            unit_price: Math.round(Number(monto) * 100) / 100
-                        }
-                    ],
-                    payer: {
-                        name: clienteNombre || 'Cliente'
-                    },
-                    back_urls: {
-                        success: "https://eventostrespuntocero.com.ar/gracias/",
-                        failure: returnUrl,
-                        pending: returnUrl
-                    },
-                    auto_return: "approved",
-                    external_reference: String(refId)
-                };
-
-                const prefRes = await fetch("https://api.mercadopago.com/checkout/preferences", {
-                    method: "POST",
-                    headers: {
-                        "Authorization": `Bearer ${accessToken}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(mpPayload)
-                });
-
-                if (!prefRes.ok) {
-                    let detailMsg = "Error en Mercado Pago API";
-                    try {
-                        const errData = await prefRes.json();
-                        detailMsg = errData.message || detailMsg;
-                    } catch (_) {}
-                    throw new Error(detailMsg);
-                }
-
-                const prefData = await prefRes.json();
-                if (!prefData.init_point) {
-                    throw new Error("Respuesta de pago no contiene init_point");
-                }
-
-                return prefData.init_point;
+const generarLinkMercadoPago = async ({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl }) => {
+                return window.EventosPagos.crearPreferencia({ monto, concepto, tipoPago, clienteNombre, clienteTelefono, successUrl });
             };
 
             const procesarPagoMercadoPago = async (tipoPago) => {
